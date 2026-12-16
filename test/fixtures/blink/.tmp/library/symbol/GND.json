@@ -1,0 +1,30 @@
+{
+  "name": "GND",
+  "kind": "power",
+  "title": "GND",
+  "net": "GND",
+  "style": "down",
+  "symbolUuid": "324a2683642fd6eb",
+  "deviceUuid": "4af2cf26537d427f",
+  "powerSymbolDoc": [
+    "{\"type\":\"DOCHEAD\"}||{\"docType\":\"SYMBOL\",\"client\":\"f52bf7b3d7e74286\",\"uuid\":\"324a2683642fd6eb\",\"updateTime\":1797422015716,\"version\":\"1797422015716\",\"editVersion\":\"2.3.0\",\"user\":{}}|",
+    "{\"type\":\"META\",\"ticket\":1,\"id\":\"META\"}||{\"title\":\"GND\",\"description\":\"\",\"tags\":[],\"docType\":18,\"source\":\"b932959a7c77658a095663166fdf502a|afeae8760184e4ef514cd25a165ac508\"}|",
+    "{\"type\":\"ATTR\",\"ticket\":2,\"id\":\"96a3842557cf456d\"}||{\"rotation\":0,\"color\":null,\"fontFamily\":null,\"fontSize\":null,\"fontWeight\":null,\"italic\":null,\"underline\":null,\"align\":\"CENTER_TOP\",\"fillColor\":null,\"parentId\":\"pid8a0e77bacb214e\",\"partId\":\"pid8a0e77bacb214e\",\"x\":0,\"y\":-19,\"value\":\"GND\",\"keyVisible\":null,\"valueVisible\":false,\"key\":\"Global Net Name\",\"zIndex\":17}|",
+    "{\"type\":\"ATTR\",\"ticket\":3,\"id\":\"a877c94c7f786d8f\"}||{\"rotation\":0,\"color\":null,\"fontFamily\":null,\"fontSize\":null,\"fontWeight\":null,\"italic\":null,\"underline\":null,\"align\":\"CENTER_TOP\",\"fillColor\":null,\"parentId\":\"pid8a0e77bacb214e\",\"partId\":\"pid8a0e77bacb214e\",\"x\":0,\"y\":-19,\"value\":\"GND\",\"keyVisible\":null,\"valueVisible\":false,\"key\":\"Name\",\"zIndex\":3}|",
+    "{\"type\":\"CANVAS\",\"ticket\":4,\"id\":\"CANVAS\"}||{\"originX\":0,\"originY\":0,\"yAxisDirection\":\"up\"}|",
+    "{\"type\":\"PART\",\"ticket\":5,\"id\":\"pid8a0e77bacb214e\"}||{\"BBOX\":[-10,0,10,-19],\"title\":\"\"}|",
+    "{\"type\":\"ATTR\",\"ticket\":6,\"id\":\"cc6ee5a7c9ba6fd1\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":1,\"parentId\":\"\",\"key\":\"Symbol\",\"value\":\"GND\",\"keyVisible\":false,\"valueVisible\":false,\"x\":0,\"y\":-30,\"rotation\":360,\"color\":null,\"fillColor\":null,\"fontFamily\":null,\"fontSize\":10,\"strikeout\":null,\"underline\":null,\"italic\":null,\"fontWeight\":null,\"align\":null}|",
+    "{\"type\":\"PIN\",\"ticket\":7,\"id\":\"e0\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":4,\"display\":true,\"x\":0,\"y\":0,\"length\":10,\"rotation\":270,\"color\":null,\"pinShape\":\"NONE\"}|",
+    "{\"type\":\"ATTR\",\"ticket\":8,\"id\":\"6c391dd24ba32aae\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":5,\"parentId\":\"e0\",\"key\":\"Pin Name\",\"value\":\"Pin1\",\"keyVisible\":false,\"valueVisible\":false,\"color\":null,\"fillColor\":null,\"fontFamily\":null,\"fontSize\":null,\"strikeout\":null,\"underline\":null,\"italic\":null,\"fontWeight\":null,\"rotation\":90,\"x\":0,\"y\":-10,\"align\":\"RIGHT_MIDDLE\"}|",
+    "{\"type\":\"ATTR\",\"ticket\":9,\"id\":\"400a99cca623fce9\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":6,\"parentId\":\"e0\",\"key\":\"Pin Number\",\"value\":\"1\",\"keyVisible\":false,\"valueVisible\":false,\"color\":null,\"fillColor\":null,\"fontFamily\":\"宋体\",\"fontSize\":null,\"strikeout\":null,\"underline\":false,\"italic\":false,\"fontWeight\":false,\"rotation\":90,\"x\":-1,\"y\":-10,\"align\":\"LEFT_BOTTOM\"}|",
+    "{\"type\":\"ATTR\",\"ticket\":10,\"id\":\"754b1cd6dac9a689\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":7,\"parentId\":\"e0\",\"key\":\"Pin Type\",\"value\":\"IN\",\"keyVisible\":false,\"valueVisible\":false,\"color\":null,\"fillColor\":null,\"fontFamily\":null,\"fontSize\":null,\"strikeout\":null,\"underline\":null,\"italic\":null,\"fontWeight\":null,\"rotation\":90,\"x\":0,\"y\":0,\"align\":\"RIGHT_TOP\"}|",
+    "{\"type\":\"POLY\",\"ticket\":11,\"id\":\"e1\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":8,\"points\":[{\"x\":-10,\"y\":-10},{\"x\":10,\"y\":-10}],\"closed\":false,\"strokeColor\":null,\"strokeStyle\":null,\"fillColor\":null,\"strokeWidth\":1,\"fillStyle\":null}|",
+    "{\"type\":\"POLY\",\"ticket\":12,\"id\":\"e2\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":9,\"points\":[{\"x\":-1,\"y\":-19},{\"x\":1,\"y\":-19}],\"closed\":false,\"strokeColor\":null,\"strokeStyle\":null,\"fillColor\":null,\"strokeWidth\":1,\"fillStyle\":null}|",
+    "{\"type\":\"POLY\",\"ticket\":13,\"id\":\"e3\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":10,\"points\":[{\"x\":-4,\"y\":-16},{\"x\":4,\"y\":-16}],\"closed\":false,\"strokeColor\":null,\"strokeStyle\":null,\"fillColor\":null,\"strokeWidth\":1,\"fillStyle\":null}|",
+    "{\"type\":\"POLY\",\"ticket\":14,\"id\":\"e4\"}||{\"partId\":\"pid8a0e77bacb214e\",\"groupId\":\"\",\"locked\":false,\"yAxisDirection\":\"up\",\"zIndex\":11,\"points\":[{\"x\":-7,\"y\":-13},{\"x\":7,\"y\":-13}],\"closed\":false,\"strokeColor\":null,\"strokeStyle\":null,\"fillColor\":null,\"strokeWidth\":1,\"fillStyle\":null}|"
+  ],
+  "powerDeviceDoc": [
+    "{\"type\":\"DOCHEAD\"}||{\"docType\":\"DEVICE\",\"client\":\"f52bf7b3d7e74286\",\"uuid\":\"4af2cf26537d427f\",\"updateTime\":1797422015716,\"version\":\"1797422015716\",\"editVersion\":\"2.3.0\",\"user\":{}}|",
+    "{\"type\":\"META\",\"ticket\":1,\"id\":\"META\"}||{\"title\":\"GND\",\"tags\":[\"特殊器件\",\"网络标识\"],\"source\":\"5f73d368122c7a52cf41c98960d84f8f|afeae8760184e4ef514cd25a165ac508\",\"images\":[],\"attributes\":{\"Symbol\":\"324a2683642fd6eb\",\"Name\":\"GND\",\"Description\":\"\",\"Global Net Name\":\"GND\",\"3D Model\":\"\",\"3D Model Title\":\"\",\"3D Model Transform\":\"\",\"SymbolName\":\"{\\\"name\\\":\\\"GND\\\",\\\"uuid\\\":\\\"324a2683642fd6eb\\\",\\\"source\\\":\\\"\\\"}\"}}|"
+  ]
+}

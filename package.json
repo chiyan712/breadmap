@@ -1,0 +1,12 @@
+{
+  "name": "breadmap",
+  "version": "0.1.0",
+  "description": "BreadMap — turn a JLCEDA/EasyEDA Pro .eprj3 schematic into a breadboard wiring map you can actually follow, with a connectivity self-check.",
+  "license": "MIT",
+  "bin": { "breadmap": "bin/breadmap.js" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "README.md", "LICENSE"]
+}
