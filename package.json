@@ -5,7 +5,8 @@
   "license": "MIT",
   "bin": { "breadmap": "bin/breadmap.js" },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "demo": "node scripts/demo.js"
   },
   "engines": { "node": ">=18" },
   "files": ["bin", "src", "README.md", "LICENSE"]

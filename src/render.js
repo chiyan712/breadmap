@@ -8,7 +8,7 @@ function esc(s) {
 
 const PALETTE = ['#e4572e', '#17a398', '#7b61ff', '#2e86de', '#f2a541', '#d63384', '#3fa34d', '#8c6d46', '#00a8cc', '#c0392b', '#6c757d', '#b5651d'];
 
-function renderHtml(model) {
+function renderHtml(model, diag, obs) {
   const board = model.board;
   const cols = board.cols;
   const colW = 21;
@@ -84,6 +84,38 @@ function renderHtml(model) {
   const netColor = new Map();
   model.plan.nets.forEach(function (n, i) { netColor.set(n.name, PALETTE[i % PALETTE.length]); });
 
+  // diagnosis highlights: pin key -> issue indexes; hole -> issue indexes
+  const issues = (diag && diag.issues) ? diag.issues : [];
+  const issueOfPin = new Map();
+  const issueOfHole = new Map();
+  const severityOf = new Map();
+  const pinHole = new Map();
+  for (const part of model.placed.parts) {
+    for (const pin of part.pins) pinHole.set(part.ref + '.' + pin.num, pin.hole);
+  }
+  function markIssue(map, key, idx, sev) {
+    if (!map.has(key)) map.set(key, []);
+    if (map.get(key).indexOf(idx) < 0) map.get(key).push(idx);
+    if (sev === 'error' || !severityOf.has(key)) severityOf.set(key, sev);
+  }
+  issues.forEach(function (issue, idx) {
+    const sev = issue.severity === 'error' ? 'error' : 'warning';
+    if (issue.pins) for (const key of issue.pins) markIssue(issueOfPin, key, idx, sev);
+    if (issue.groups) for (const g of issue.groups) for (const key of g.pins) markIssue(issueOfPin, key, idx, sev);
+    if (issue.code === 'UNCONNECTED' && issue.pin) markIssue(issueOfPin, String(issue.pin), idx, sev);
+    if (issue.code === 'REVERSED') {
+      markIssue(issueOfPin, issue.ref + '.' + issue.plus.num, idx, sev);
+      markIssue(issueOfPin, issue.ref + '.' + issue.minus.num, idx, sev);
+    }
+    if ((issue.code === 'UNPLACED' || issue.code === 'MISPLACED') && issue.ref) {
+      markIssue(issueOfPin, issue.ref + '.' + issue.pin, idx, sev);
+    }
+    if (issue.code === 'PROBE_CONFLICT' && issue.probe) {
+      markIssue(issueOfHole, issue.probe.from, idx, sev);
+      markIssue(issueOfHole, issue.probe.to, idx, sev);
+    }
+  });
+
   // components
   const compLayer = [];
   for (const part of model.placed.parts) {
@@ -117,13 +149,32 @@ function renderHtml(model) {
     for (const pin of part.pins) {
       const hp = holeXY(pin.hole);
       const color = pin.net ? netColor.get(pin.net) : '#94a3b8';
-      compLayer.push('<circle class="pin" data-net="' + esc(pin.net || '') + '" cx="' + hp.x + '" cy="' + hp.y + '" r="4.3" fill="' + color + '" stroke="#ffffff" stroke-width="1.2"><title>' + esc(part.ref + '.' + pin.num + ' → ' + (pin.net || 'unconnected') + ' @ ' + pin.hole) + '</title></circle>');
+      const pinKey = part.ref + '.' + pin.num;
+      const fm = issueOfPin.get(pinKey);
+      const pinIssues = fm ? ' data-issue="' + fm.join(' ') + '"' : '';
+      compLayer.push('<circle class="pin' + (fm ? ' has-issue' : '') + '" data-net="' + esc(pin.net || '') + '" data-pin="' + esc(pinKey) + '"' + pinIssues + ' cx="' + hp.x + '" cy="' + hp.y + '" r="4.3" fill="' + color + '" stroke="#ffffff" stroke-width="1.2"><title>' + esc(part.ref + '.' + pin.num + ' → ' + (pin.net || 'unconnected') + ' @ ' + pin.hole) + '</title></circle>');
       compLayer.push('<text x="' + (hp.x + 5) + '" y="' + (hp.y - 4) + '" font-size="6.5" fill="#1f2937">' + esc(pin.num) + '</text>');
     }
   }
   svg.push('<g id="components">');
   svg.push.apply(svg, compLayer);
   svg.push('</g>');
+
+  // diagnosis halos drawn above pins so they are visible without hovering
+  if (issueOfPin.size || issueOfHole.size) {
+    const halos = [];
+    function haloAt(hole, list, sev) {
+      const hp = holeXY(hole);
+      halos.push('<circle class="halo ' + (sev === 'error' ? 'err' : 'warn') + '" data-issue="' + list.join(' ') + '" cx="' + hp.x + '" cy="' + hp.y + '" r="7.2" fill="none" stroke="' + (sev === 'error' ? '#dc2626' : '#d97706') + '" stroke-width="1.8" stroke-dasharray="2.5 2"/>');
+    }
+    for (const [key, list] of issueOfPin) {
+      if (pinHole.has(key)) haloAt(pinHole.get(key), list, severityOf.get(key));
+    }
+    for (const [hole, list] of issueOfHole) haloAt(hole, list, severityOf.get(hole));
+    svg.push('<g id="diagnosis-halos">');
+    svg.push.apply(svg, halos);
+    svg.push('</g>');
+  }
 
   // wires
   const wireLayer = [];
@@ -187,6 +238,30 @@ function renderHtml(model) {
     ? '<div class="card" style="margin-top:12px"><h2>提醒（不阻塞自检）</h2><ul>' + model.check.warnings.map(function (w) { return '<li class="dim">[' + esc(w.code) + '] ' + esc(w.message) + '</li>'; }).join('') + '</ul></div>'
     : '';
 
+  let diagBox = '';
+  if (diag) {
+    const errs = issues.filter(function (i) { return i.severity === 'error'; });
+    const rows = issues.map(function (issue, idx) {
+      const cls = issue.severity === 'error' ? 'err' : 'warn';
+      return '<li class="issue ' + cls + '" data-issue="' + idx + '"><b>[' + esc(issue.code) + ']</b> ' + esc(issue.message) + '</li>';
+    });
+    let body = diag.ok
+      ? '<p class="ok">✓ 诊断通过 — 观测到的连通性与原理图一致</p>'
+      : '<p class="bad">✗ 诊断发现 ' + errs.length + ' 个问题（点击问题条高亮相关引脚/孔位）</p>';
+    body += '<p class="dim">观测: 跳线 ' + diag.stats.jumpers + ' 根（' + (diag.stats.jumpersObserved ? '来自观测文件，替换计划跳线' : '未提供，沿用计划跳线') + '） · 导通探测 ' + diag.stats.probes + ' 条' + (obs && obs.note ? ' · 备注: ' + esc(obs.note) : '') + '</p>';
+    if (rows.length) body += '<ul class="issues">' + rows.join('') + '</ul>';
+    if (diag.fixes.length) {
+      body += '<p class="dim">建议修复（每一行都经模拟验证：改动后问题减少）</p><ol class="steps">' + diag.fixes.map(function (fx) {
+        return '<li>' + esc(fx.description) + ' <span class="dim">（问题 ' + fx.errorsBefore + ' → ' + fx.errorsAfter + '）</span></li>';
+      }).join('') + '</ol>';
+    }
+    if (diag.remaining.length) {
+      body += '<p class="dim">模拟后仍有 ' + diag.remaining.length + ' 个问题：' + esc(diag.remaining.map(function (e) { return '[' + e.code + '] ' + e.message; }).join('；')) + '</p>';
+    }
+    if (!diag.ok && !diag.fixes.length) body += '<p class="dim">无法确定唯一修复方案，BreadMap 不猜：请按上面的证据手工排查。</p>';
+    diagBox = '<div class="card diagbox" style="margin-top:12px"><h2>诊断（观测 vs 原理图）</h2>' + body + '</div>';
+  }
+
   const html = [];
   html.push('<!doctype html>');
   html.push('<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">');
@@ -208,12 +283,18 @@ function renderHtml(model) {
   html.push('@media print{.boardwrap{overflow:visible}svg#board{min-width:0;width:100%}li.net{cursor:auto}}');
   html.push('body.focus .wire{opacity:0.08}body.focus .wire.active{opacity:1;stroke-width:4}');
   html.push('body.focus .pin{opacity:0.25}body.focus .pin.active{opacity:1}');
+  html.push('li.issue{padding:4px 6px;border-radius:5px;cursor:pointer;margin:2px 0;font-size:12px;border:1px solid transparent}');
+  html.push('li.issue.err{color:#991b1b}li.issue.warn{color:#92400e}li.issue.selected{border-color:#1f2937;background:#fff}');
+  html.push('.halo{pointer-events:none}');
+  html.push('body.issuefocus .pin{opacity:.25}body.issuefocus .pin.active{opacity:1}body.issuefocus .wire{opacity:.12}');
+  html.push('body.issuefocus .halo{opacity:.15}body.issuefocus .halo.active{opacity:1;stroke-width:3}');
   html.push('</style></head><body>');
   html.push('<header><h1>BreadMap · ' + esc(model.netlist.name) + '</h1>');
   html.push('<div class="sub">嘉立创EDA 工程 → 面包板接线图 · ' + model.placed.parts.length + ' 个器件 · ' + model.plan.wires.length + ' 根跳线 · ' + checkBox + '</div></header>');
   html.push('<main><div class="boardwrap">');
   html.push(svg.join('\n'));
   html.push('</div>');
+  html.push(diagBox);
   html.push(stepCard);
   html.push(warnBox);
   html.push('<div class="tables"><div class="card"><h2>网络（点击高亮）</h2><ul>' + netRows.join('') + '</ul></div>');
@@ -222,6 +303,7 @@ function renderHtml(model) {
   html.push('</main>');
   html.push('<script>');
   html.push("document.querySelectorAll('li.net').forEach(function(li){li.addEventListener('click',function(){var net=li.getAttribute('data-net');var svg=document.getElementById('board');var on=li.classList.toggle('selected');document.querySelectorAll('li.net').forEach(function(x){if(x!==li)x.classList.remove('selected');});if(on){document.body.classList.add('focus');svg.querySelectorAll('.wire,.pin').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-net')===net);});}else{document.body.classList.remove('focus');svg.querySelectorAll('.active').forEach(function(el){el.classList.remove('active');});}});});");
+  html.push("document.querySelectorAll('li.issue').forEach(function(li){li.addEventListener('click',function(){var id=li.getAttribute('data-issue');var svg=document.getElementById('board');var on=li.classList.toggle('selected');document.querySelectorAll('li.issue').forEach(function(x){if(x!==li)x.classList.remove('selected');});if(on){document.body.classList.add('issuefocus');svg.querySelectorAll('.pin,.halo').forEach(function(el){el.classList.toggle('active',(el.getAttribute('data-issue')||'').split(' ').indexOf(id)>=0);});}else{document.body.classList.remove('issuefocus');svg.querySelectorAll('.active').forEach(function(el){el.classList.remove('active');});}});});");
   html.push('</script>');
   html.push('</body></html>');
   return html.join('\n');

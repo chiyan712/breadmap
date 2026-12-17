@@ -19,7 +19,7 @@ function usage() {
     '把嘉立创EDA专业版 .eprj3 工程转换成面包板接线图，并做连通性自检。',
     '',
     '用法:',
-    '  breadmap build <工程目录|.eprj3> [-o out.html] [--board 830] [--json]',
+    '  breadmap build <工程目录|.eprj3> [-o out.html] [--board 830] [--observe 观察.json] [--json]',
     '  breadmap list  <工程目录|.eprj3> [--board 830]',
     '  breadmap check <工程目录|.eprj3> [--board 830]',
     '  breadmap diagnose <工程目录|.eprj3> --observe <观察.json> [--board 830] [--json]',
@@ -62,6 +62,20 @@ function summaryLines(model) {
     for (const w of warnings) lines.push('    [' + w.code + '] ' + w.message);
   }
   return lines;
+}
+
+function loadDiagnosis(file, model) {
+  if (!file) return { code: 2, error: '需要 --observe <观察.json>' };
+  let raw;
+  try { raw = fs.readFileSync(path.resolve(file), 'utf8'); }
+  catch (e) { return { code: 2, error: '读不到观测文件: ' + file + ' — ' + e.message }; }
+  let obs;
+  try { obs = JSON.parse(raw); }
+  catch (e) { return { code: 2, error: '观测文件不是合法 JSON (' + file + '): ' + e.message }; }
+  let norm;
+  try { norm = normalizeObservation(obs, model).norm; }
+  catch (e) { return { code: 2, error: '观测文件无效: ' + e.message }; }
+  return { code: 0, norm: norm, diag: diagnose(model, norm) };
 }
 
 function diagnoseLines(model, diag, norm) {
@@ -158,17 +172,10 @@ function run(argv) {
   }
 
   if (cmd === 'diagnose') {
-    if (!observeFile) { console.error('diagnose 需要 --observe <观察.json>'); return 2; }
-    let raw;
-    try { raw = fs.readFileSync(path.resolve(observeFile), 'utf8'); }
-    catch (e) { console.error('读不到观测文件: ' + observeFile + ' — ' + e.message); return 2; }
-    let obs;
-    try { obs = JSON.parse(raw); }
-    catch (e) { console.error('观测文件不是合法 JSON (' + observeFile + '): ' + e.message); return 2; }
-    let norm;
-    try { norm = normalizeObservation(obs, model).norm; }
-    catch (e) { console.error('观测文件无效: ' + e.message); return 2; }
-    const diag = diagnose(model, norm);
+    const loaded = loadDiagnosis(observeFile, model);
+    if (loaded.code !== 0) { console.error(loaded.error); return loaded.code; }
+    const norm = loaded.norm;
+    const diag = loaded.diag;
     if (json) {
       console.log(JSON.stringify({
         ok: diag.ok, issues: diag.issues, errors: diag.errors, warnings: diag.warnings,
@@ -182,25 +189,38 @@ function run(argv) {
   }
 
   // build
+  let loaded = null;
+  if (observeFile) {
+    loaded = loadDiagnosis(observeFile, model);
+    if (loaded.code !== 0) { console.error(loaded.error); return loaded.code; }
+  }
   const outFile = out ? path.resolve(out) : path.join(process.cwd(), 'breadboard.html');
-  const html = renderHtml(model);
+  const html = renderHtml(model, loaded ? loaded.diag : null, loaded ? loaded.norm : null);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, html, 'utf8');
   if (json) {
     console.log(JSON.stringify({
-      ok: model.check.ok,
+      ok: model.check.ok && (!loaded || loaded.diag.ok),
       out: outFile,
       netlist: model.netlist,
       placed: model.placed,
       wires: model.plan.wires,
-      check: model.check
+      check: model.check,
+      diagnosis: loaded ? { ok: loaded.diag.ok, issues: loaded.diag.issues, fixes: loaded.diag.fixes, remaining: loaded.diag.remaining, stats: loaded.diag.stats } : null
     }, null, 2));
-    return model.check.ok ? 0 : 1;
+    return model.check.ok && (!loaded || loaded.diag.ok) ? 0 : 1;
   }
   const lines = summaryLines(model);
+  if (loaded) {
+    lines.push('  诊断（观测 vs 原理图）: ' + (loaded.diag.ok ? 'OK' : loaded.diag.errors.length + ' 个问题'));
+    for (const e of loaded.diag.errors) lines.push('    [' + e.code + '] ' + e.message);
+    loaded.diag.fixes.forEach(function (fx, i) {
+      lines.push('  建议修复 ' + (i + 1) + ': ' + fx.description + ' — 问题 ' + fx.errorsBefore + ' → ' + fx.errorsAfter);
+    });
+  }
   lines.push('  已写出: ' + outFile);
   console.log(lines.join('\n'));
-  return model.check.ok ? 0 : 1;
+  return model.check.ok && (!loaded || loaded.diag.ok) ? 0 : 1;
 }
 
 module.exports = { run: run, buildModel: buildModel, usage: usage };

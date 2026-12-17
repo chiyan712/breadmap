@@ -439,6 +439,46 @@ test('observe: pins as an array are mapped in natural pin order and jumpers repl
   assert.equal(p1.observed, true);
 });
 
+test('render: a diagnosis paints error halos, a diagnosis card and clickable issue rows', function () {
+  const m = obsModel();
+  const obs = healthyObs(m);
+  const gndIdx = m.plan.wires.findIndex(function (w) { return w.net === 'GND'; });
+  obs.jumpers.splice(gndIdx, 1);
+  const norm = normalizeObservation(obs, m).norm;
+  const diag = diagnose(m, norm);
+  const html = renderHtml(m, diag, norm);
+  assert.ok(html.indexOf('诊断（观测 vs 原理图）') >= 0);
+  assert.ok(html.indexOf('id="diagnosis-halos"') >= 0);
+  assert.ok(html.indexOf('class="halo err"') >= 0);
+  assert.ok(html.indexOf('class="issue err"') >= 0);
+  assert.ok(html.indexOf('建议修复') >= 0);
+  assert.ok(html.indexOf('issuefocus') >= 0);
+  // a clean plan without diagnosis has no halos
+  const clean = renderHtml(m);
+  assert.ok(clean.indexOf('diagnosis-halos') < 0);
+});
+
+test('CLI build --observe: healthy writes HTML and exits 0, broken exits 1 and records diagnosis', function () {
+  const m = obsModel();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'breadmap-buildobs-'));
+  const okFile = path.join(dir, 'ok.json');
+  fs.writeFileSync(okFile, JSON.stringify(healthyObs(m)), 'utf8');
+  const okOut = path.join(dir, 'ok.html');
+  execFileSync(process.execPath, [bin, 'build', fixture('555-blink'), '--observe', okFile, '-o', okOut], { encoding: 'utf8' });
+  const okHtml = fs.readFileSync(okOut, 'utf8');
+  assert.ok(okHtml.indexOf('诊断通过') >= 0, 'healthy build should say diagnosis passed');
+
+  const broken = path.join(__dirname, '..', 'examples', '555-blink.observations-broken.simulated.json');
+  const badOut = path.join(dir, 'bad.html');
+  let status = null;
+  try { execFileSync(process.execPath, [bin, 'build', fixture('555-blink'), '--observe', broken, '-o', badOut], { encoding: 'utf8', stdio: 'pipe' }); }
+  catch (e) { status = e.status; }
+  assert.equal(status, 1);
+  const badHtml = fs.readFileSync(badOut, 'utf8');
+  assert.ok(badHtml.indexOf('class="halo err"') >= 0);
+  assert.ok(badHtml.indexOf('[SPLIT]') >= 0);
+});
+
 test('CLI diagnose: healthy observation exits 0, broken exits 1, missing --observe exits 2', function () {
   const m = obsModel();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'breadmap-diag-'));

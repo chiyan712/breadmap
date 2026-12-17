@@ -53,7 +53,7 @@ BreadMap 0.1.0 — blink (1 张原理图页)
 
 | 命令 | 作用 |
 | --- | --- |
-| `breadmap build <工程目录 \| .eprj3> [-o out.html] [--board 830] [--json]` | 解析 → 摆放 → 跳线 → 自检 → 写单文件 HTML（默认 `./breadboard.html`） |
+| `breadmap build <工程目录 \| .eprj3> [-o out.html] [--board 830] [--observe 观测.json] [--json]` | 解析 → 摆放 → 跳线 → 自检 → 写单文件 HTML（默认 `./breadboard.html`）；给了 `--observe` 会把诊断结果画进 HTML（红色错误圈 + 诊断卡片） |
 | `breadmap list <工程目录> [--json]` | 只打印器件、引脚与网络（不写文件），可用于核对 |
 | `breadmap check <工程目录> [--json]` | 跑完整流程但不写 HTML，自检通过退 0、否则退 1 |
 | `breadmap diagnose <工程目录> --observe <观测.json> [--json]` | 把实际（或模拟）接线观测与原理图逐脚比对，列出问题并给出经模拟验证的修复步骤（见第 5 节） |
@@ -132,7 +132,7 @@ node bin/breadmap.js check test/fixtures/555-blink
 npm test
 ```
 
-预期：`tests 37 / pass 37 / fail 0`。用例覆盖：四个夹具网表逐脚比对（含 555 的 8 器件/22 脚/7 网）、摆放（2 脚跨沟 / 3 脚并排 / DIP 逆序 + 引脚号自然序）、自检抓「多接一根跳线造成短接(SHORT)」/「少一根跳线造成断网(SPLIT)」/「同一器件两脚落在同一连通孔组(PIN_SHORT)」、面包板放不下(ENOSPACE)、`.esch2` 损坏行报错带文件名与行号(EBADRECORD)、设计规则（极性反接告警 POLARITY_SUSPECT、重复位号 DUP_REF、未接引脚 UNCONNECTED_PIN、不支持的封装 UNSUPPORTED_PART）、面包板型号校验(EBOARD)、HTML 渲染、CLI 正常与失败退出码；阶段二 10 个用例：观测健康/缺跳线/多跳线/反插 LED/未插 LED/探针矛盾不猜/移走电阻、观测 JSON 校验码、数组引脚与 jumpers 替换语义、CLI diagnose 0/1/2 退出码。
+预期：`tests 39 / pass 39 / fail 0`。用例覆盖：四个夹具网表逐脚比对（含 555 的 8 器件/22 脚/7 网）、摆放（2 脚跨沟 / 3 脚并排 / DIP 逆序 + 引脚号自然序）、自检抓「多接一根跳线造成短接(SHORT)」/「少一根跳线造成断网(SPLIT)」/「同一器件两脚落在同一连通孔组(PIN_SHORT)」、面包板放不下(ENOSPACE)、`.esch2` 损坏行报错带文件名与行号(EBADRECORD)、设计规则（极性反接告警 POLARITY_SUSPECT、重复位号 DUP_REF、未接引脚 UNCONNECTED_PIN、不支持的封装 UNSUPPORTED_PART）、面包板型号校验(EBOARD)、HTML 渲染、CLI 正常与失败退出码；阶段二 10 个用例：观测健康/缺跳线/多跳线/反插 LED/未插 LED/探针矛盾不猜/移走电阻、观测 JSON 校验码、数组引脚与 jumpers 替换语义、CLI diagnose 0/1/2 退出码；阶段三 2 个用例：诊断 HTML（红圈/诊断卡片/可点问题条）、`build --observe` 健康退 0 与故障退 1 且写出诊断 HTML。
 
 ## 5. 排障闭环：观测 JSON 与 diagnose
 
@@ -182,6 +182,16 @@ BreadMap 0.1.0 Lab 诊断 — 555-blink
 
 退出码：诊断无错 `0`；有错 `1`；缺 `--observe` / 读不到 / JSON 坏 / 观测字段无效 `2`。
 
+**画进 HTML**：`build ... --observe 观测.json` 会把每个问题涉及的引脚/孔位画上红圈（提醒级为橙圈），并在页面顶部多出一张「诊断（观测 vs 原理图）」卡片：问题列表（点击某条只高亮它牵涉的引脚）+ 经模拟验证的修复步骤 + 剩余问题。示例成品：`examples/555-blink.diagnosed-broken.breadboard.html`（由模拟观测生成，`build` 退出码 1 但 HTML 照常写出）。
+
+**一键演示**（实测全流程冒烟，用于录视频）：
+
+```bash
+npm run demo
+```
+
+依次跑四个夹具的 `check` + `build`（输出到 `out/demo/`）、555 的健康/故障 `diagnose`、带诊断的 `build`、`--board 400` 拒绝，并核对每个命令的退出码（0/1/2）；不符合时脚本自身以非 0 退出。
+
 ## 6. 目标验收表
 
 | 编号 | 目标 | 验收方式 | 状态 |
@@ -191,9 +201,10 @@ BreadMap 0.1.0 Lab 诊断 — 555-blink
 | G3 | 交互式 HTML/SVG 接线图：列号行号、器件、跳线、点击网络高亮 | `test/fixtures` 三个工程的 `breadboard.html`；`renderHtml` 用例 | ✅ 已验证 |
 | G4 | 连通性自检：从摆放+跳线反推网表，逐脚与原理图比对；不一致非 0 退出 | 三个夹具 PASS；SHORT / SPLIT 负例被捕获 | ✅ 已验证 |
 | G5 | 搭建步骤清单：插哪、接哪、器件与封装 | HTML「搭建步骤」卡片 + 器件表；`list` 终端输出 | ✅ 已验证 |
-| G6 | 可复现：中文 README、验收表、≥3 可运行测试案例、`npm test` 全绿 | 本文件 + `npm test` 37/37 | ✅ 已验证 |
+| G6 | 可复现：中文 README、验收表、≥3 可运行测试案例、`npm test` 全绿 | 本文件 + `npm test` 39/39 | ✅ 已验证 |
 | G8 | 设计规则：极性、重复位号、未接引脚、不支持的封装、面包板型号 | `src/rules.js` `src/support.js` + 对应用例 | ✅ 已验证 |
 | G9 | 排障闭环：观测 JSON → 重推网络 → 逐脚比较 → 最少修复步骤；不确定不猜 | `src/observe.js` `src/diagnose.js` + 10 个 diagnose 用例 + `examples/*.simulated.json` | ✅ 已用模拟观测验证（未做实物） |
+| G10 | HTML 联动：错误画进接线图（红圈/橙圈），点问题条高亮对应引脚 | render 用例 + `examples/555-blink.diagnosed-broken.breadboard.html` | ✅ 已验证 |
 | G7 | 演示视频 3–5 分钟：读工程 → 出图 → 演示接错自检报红 | 提交时附视频链接 | ⏳ 待录 |
 
 ## 7. 工作原理
@@ -202,7 +213,7 @@ BreadMap 0.1.0 Lab 诊断 — 555-blink
 2. **摆放**（`src/breadboard.js` + `src/place.js`）：60 列 × 端子条（a–e 一组、f–j 一组）+ 4 条电源轨。2 脚器件跨中心沟独占 1 列；3 脚器件同一竖条并排 3 列；≥4 脚按 DIP：前半引脚在 e 行、后半在 f 行逆序。每个器件后留 1 列空隙；放不下抛出 `ENOSPACE`。
 3. **跳线规划**（`src/wire.js`）：每个网络收集它占用的「节点」（竖条或轨）。单节点不用线；多节点优先星形接法（中心节点孔位够时），不够则占用空竖条当转接点串联。每根线两端都取未占用的孔，绝不踩别的引脚。
 4. **自检**（`src/check.js` + `src/rules.js` + `src/support.js`）：把跳线两端变成并查集合并，反推每个引脚所在连通组，再与原理图网络比对：同一网络被拆成多组 → `SPLIT`；不同网络被接在一起 → `SHORT`；原理图未连接的脚在板上被接在一起 → `UNCONNECTED_SHORT`；有脚没被摆上板 → `MISSING`；同一器件两脚落进同一连通孔组 → `PIN_SHORT`。摆之前的规则：引脚名里带 A/K、+/− 等极性名的器件，正极落在 GND 网或负极落在 VCC 类电源网 → `POLARITY_SUSPECT` 提醒；重复位号 `DUP_REF`、不支持的封装 `UNSUPPORTED_PART`、同器件重复引脚号 `DUP_PIN` 是错误；原理图里悬空的脚 → `UNCONNECTED_PIN` 提醒。错误 → `ok:false`、退出码 1；提醒只打印不阻塞。
-5. **渲染**（`src/render.js`）：生成单文件 HTML，内联 SVG 与少量 JS，无外部资源，离线可用、可打印。
+5. **渲染**（`src/render.js`）：生成单文件 HTML，内联 SVG 与少量 JS，无外部资源，离线可用、可打印；传入诊断结果时在 SVG 上叠加红/橙圈，并输出可点击的问题列表（`body.issuefocus` 联动高亮）。
 6. **排障诊断**（`src/observe.js` + `src/diagnose.js`）：读观测 JSON 并校验；引脚孔 → 面包板节点、跳线两端并查集合并、`connected:true` 的探针再合并；按连通组重推网络，逐网比对拆/短/反/未插；贪心模拟修复，只给出确实让问题数下降的步骤。
 
 ## 8. 已知限制（诚实说明）
@@ -232,8 +243,10 @@ src/render.js        单文件 HTML/SVG 渲染
 src/observe.js       实际接线观测 JSON 校验与规范化
 src/diagnose.js      连通性重推、逐脚诊断、模拟修复建议
 src/cli.js           build / list / check / diagnose 命令与退出码
-test/breadmap.test.js  37 个 node:test 用例
-examples/             四个夹具生成的 HTML 接线图样例 + 555 模拟观测 JSON（*.simulated.json）
+scripts/demo.js      npm run demo：全流程冒烟 + 生成 out/demo HTML
+test/breadmap.test.js  39 个 node:test 用例
+examples/             四个夹具生成的 HTML 接线图样例 + 555 模拟观测 JSON + 带诊断标注的 HTML
+.github/workflows/ci.yml  GitHub Actions：Node 18/20/22/24 上 npm test + npm run demo
 test/fixtures/{blink,divider,rc-lowpass,555-blink}  四个真实 .eprj3 夹具
 ```
 
