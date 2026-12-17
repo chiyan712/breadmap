@@ -3,8 +3,13 @@
 // BreadMap — reverse-check: derive connectivity from the breadboard plan and
 // compare it with the schematic netlist. Any split or short is an error.
 
+const { runRules } = require('./rules');
+
 function checkDesign(placed, plan, netlist, board) {
   const errors = [];
+  const ruleResult = runRules(netlist);
+  const warnings = ruleResult.warnings.slice();
+  Array.prototype.push.apply(errors, ruleResult.errors);
   const parent = new Map();
   function find(a) {
     if (!parent.has(a)) parent.set(a, a);
@@ -25,6 +30,24 @@ function checkDesign(placed, plan, netlist, board) {
   for (const part of placed.parts) {
     for (const pin of part.pins) {
       pinInfo.push({ key: part.ref + '.' + pin.num, node: board.nodeOf(pin.hole), net: pin.net || null, ref: part.ref, num: pin.num });
+    }
+  }
+
+  // 0) two pins of one part must never land in the same connected group
+  for (const part of placed.parts) {
+    const byNode = new Map();
+    for (const pin of part.pins) {
+      const node = board.nodeOf(pin.hole);
+      if (!byNode.has(node)) byNode.set(node, []);
+      byNode.get(node).push(pin);
+    }
+    for (const [node, group] of byNode) {
+      if (group.length < 2) continue;
+      errors.push({
+        code: 'PIN_SHORT',
+        ref: part.ref,
+        message: part.ref + ' has pins ' + group.map(function (p) { return p.num + '@' + p.hole; }).join(' and ') + ' on the same breadboard node ' + node
+      });
     }
   }
 
@@ -92,6 +115,7 @@ function checkDesign(placed, plan, netlist, board) {
   return {
     ok: errors.length === 0,
     errors: errors,
+    warnings: warnings,
     stats: {
       parts: placed.parts.length,
       pins: pinInfo.length,

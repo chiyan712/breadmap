@@ -268,6 +268,14 @@ function sheetNetlist(file) {
   };
 }
 
+// pin numbers sort numerically (1,2,…,10), non-numeric names after them
+function comparePins(a, b) {
+  const an = /^\d+$/.test(String(a.num)) ? Number(a.num) : Infinity;
+  const bn = /^\d+$/.test(String(b.num)) ? Number(b.num) : Infinity;
+  if (an !== bn) return an - bn;
+  return String(a.num).localeCompare(String(b.num));
+}
+
 function pointSegDist(p, s) {
   const dx = s.x2 - s.x1;
   const dy = s.y2 - s.y1;
@@ -322,7 +330,17 @@ function projectNetlist(dirOrFile) {
   const components = [];
   const netMap = new Map();
   const unconnected = [];
+  const duplicates = [];
   for (const s of perSheet) {
+    const refCount = new Map();
+    for (const c of s.netlist.components) {
+      if (c.power || !c.pins || !c.pins.length) continue;
+      if (!refCount.has(c.ref)) refCount.set(c.ref, []);
+      refCount.get(c.ref).push([c.x, c.y]);
+    }
+    for (const [ref, at] of refCount) {
+      if (at.length > 1) duplicates.push({ ref: ref, schematic: s.schematic, sheet: s.sheet, count: at.length, at: at });
+    }
     for (const c of s.netlist.components) {
       if (c.power) continue;            // power flags / net ports are not parts
       if (!c.pins || !c.pins.length) continue; // frame / title block
@@ -373,6 +391,8 @@ function projectNetlist(dirOrFile) {
     }
   }
 
+  for (const comp of components) comp.pins.sort(comparePins);
+
   return {
     name: index.name || path.basename(proj.dir),
     indexFile: proj.file,
@@ -380,7 +400,8 @@ function projectNetlist(dirOrFile) {
     perSheet: perSheet.map(function (s) { return { schematic: s.schematic, sheet: s.sheet, file: s.file }; }),
     components: components,
     nets: Array.from(netMap.values()),
-    unconnected: unconnected
+    unconnected: unconnected,
+    duplicates: duplicates
   };
 }
 
@@ -389,5 +410,6 @@ module.exports = {
   projectNetlist: projectNetlist,
   loadProject: loadProject,
   UnionFind: UnionFind,
-  pointSegDist: pointSegDist
+  pointSegDist: pointSegDist,
+  comparePins: comparePins
 };

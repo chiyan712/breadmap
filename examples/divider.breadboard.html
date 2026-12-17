@@ -915,10 +915,10 @@ body.focus .pin{opacity:0.25}body.focus .pin.active{opacity:1}
 <rect x="58" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
 <text x="66.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">R1</text>
 <text x="66.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">RES</text>
-<circle class="pin" data-net="DIV_MID" cx="66.5" cy="160" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>R1.2 → DIV_MID @ 1e</title></circle>
-<text x="71.5" y="156" font-size="6.5" fill="#1f2937">2</text>
-<circle class="pin" data-net="VIN" cx="66.5" cy="223" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>R1.1 → VIN @ 1f</title></circle>
-<text x="71.5" y="219" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="VIN" cx="66.5" cy="160" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>R1.1 → VIN @ 1e</title></circle>
+<text x="71.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="DIV_MID" cx="66.5" cy="223" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>R1.2 → DIV_MID @ 1f</title></circle>
+<text x="71.5" y="219" font-size="6.5" fill="#1f2937">2</text>
 <rect x="100" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
 <text x="108.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">R2</text>
 <text x="108.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">RES</text>
@@ -928,13 +928,14 @@ body.focus .pin{opacity:0.25}body.focus .pin.active{opacity:1}
 <text x="113.5" y="219" font-size="6.5" fill="#1f2937">2</text>
 </g>
 <g id="wires">
-<path class="wire" data-net="DIV_MID" d="M 66.5 92.0 Q 87.5 68.5 108.5 92.0" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>DIV_MID: 1a → 3a</title></path>
+<path class="wire" data-net="DIV_MID" d="M 66.5 240.0 Q 87.5 166.0 108.5 92.0" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>DIV_MID: 1g → 3a</title></path>
 </g>
 </svg>
 </div>
-<div class="card" style="margin-top:12px"><h2>搭建步骤</h2><ol class="steps"><li>插 <b>R1</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 2 → 1e；pin 1 → 1f</li><li>插 <b>R2</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 3e；pin 2 → 3f</li><li>跳线 <b>DIV_MID</b>：1a → 3a</li></ol></div>
-<div class="tables"><div class="card"><h2>网络（点击高亮）</h2><ul><li class="net" data-net="DIV_MID"><span class="swatch" style="background:#e4572e"></span><b>DIV_MID</b> <span class="dim">2 脚 · 1 根跳线</span><div class="netdetail">R1.2, R2.1<br>跳线: 1a→3a</div></li><li class="net" data-net="GND"><span class="swatch" style="background:#17a398"></span><b>GND</b> <span class="dim">1 脚 · 0 根跳线</span><div class="netdetail">R2.2<br>跳线: （同一竖条，无需跳线）</div></li><li class="net" data-net="VIN"><span class="swatch" style="background:#7b61ff"></span><b>VIN</b> <span class="dim">1 脚 · 0 根跳线</span><div class="netdetail">R1.1<br>跳线: （同一竖条，无需跳线）</div></li></ul></div>
-<div class="card"><h2>器件与引脚</h2><ul><li><b>R1</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 2 → 1e (DIV_MID)；pin 1 → 1f (VIN)</div></li><li><b>R2</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 3e (DIV_MID)；pin 2 → 3f (GND)</div></li></ul>
+<div class="card" style="margin-top:12px"><h2>搭建步骤</h2><ol class="steps"><li>插 <b>R1</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 1e；pin 2 → 1f</li><li>插 <b>R2</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 3e；pin 2 → 3f</li><li>跳线 <b>DIV_MID</b>：1g → 3a</li></ol></div>
+
+<div class="tables"><div class="card"><h2>网络（点击高亮）</h2><ul><li class="net" data-net="DIV_MID"><span class="swatch" style="background:#e4572e"></span><b>DIV_MID</b> <span class="dim">2 脚 · 1 根跳线</span><div class="netdetail">R1.2, R2.1<br>跳线: 1g→3a</div></li><li class="net" data-net="GND"><span class="swatch" style="background:#17a398"></span><b>GND</b> <span class="dim">1 脚 · 0 根跳线</span><div class="netdetail">R2.2<br>跳线: （同一竖条，无需跳线）</div></li><li class="net" data-net="VIN"><span class="swatch" style="background:#7b61ff"></span><b>VIN</b> <span class="dim">1 脚 · 0 根跳线</span><div class="netdetail">R1.1<br>跳线: （同一竖条，无需跳线）</div></li></ul></div>
+<div class="card"><h2>器件与引脚</h2><ul><li><b>R1</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 1e (VIN)；pin 2 → 1f (DIV_MID)</div></li><li><b>R2</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 3e (DIV_MID)；pin 2 → 3f (GND)</div></li></ul>
 <p class="dim" style="font-size:11px">规则：2 脚器件跨中心沟；3 脚器件并排；≥4 脚器件按 DIP 跨沟摆放。跳线由 BreadMap 自动规划，并已做连通性自检。</p></div></div>
 </main>
 <script>

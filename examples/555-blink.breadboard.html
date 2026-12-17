@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BreadMap — 555-blink</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#efe9dc;color:#1f2937}
+header{padding:14px 20px 6px}h1{font-size:18px;margin:0 0 4px}.sub{font-size:12px;color:#6b6253}
+main{padding:0 12px 30px}.boardwrap{overflow-x:auto;background:#f6f1e7;border-radius:12px;border:1px solid #ded5c5}
+svg#board{display:block;min-width:1100px}
+ul{list-style:none;margin:8px 0;padding:0}
+li.net{padding:6px 8px;border-radius:6px;cursor:pointer;margin:2px 0;border:1px solid transparent}
+li.net:hover{background:#fff8}li.net.selected{border-color:#1f2937;background:#fff}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dim{color:#6b6253;font-size:12px}.netdetail{font-size:11px;color:#4b5563;margin:2px 0 0 18px}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.card{background:#fbf9f4;border:1px solid #ded5c5;border-radius:10px;padding:10px 12px}.card h2{font-size:13px;margin:0 0 4px}
+.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}
+ol.steps{margin:6px 0 2px 20px;padding:0;font-size:12px;line-height:1.9}
+@media print{.boardwrap{overflow:visible}svg#board{min-width:0;width:100%}li.net{cursor:auto}}
+body.focus .wire{opacity:0.08}body.focus .wire.active{opacity:1;stroke-width:4}
+body.focus .pin{opacity:0.25}body.focus .pin.active{opacity:1}
+</style></head><body>
+<header><h1>BreadMap · 555-blink</h1>
+<div class="sub">嘉立创EDA 工程 → 面包板接线图 · 8 个器件 · 15 根跳线 · <span class="ok">✓ 自检通过</span>（由面包板连接反推的网表与原理图完全一致）</div></header>
+<main><div class="boardwrap">
+<svg id="board" viewBox="0 0 1342 386" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="breadboard wiring map">
+<rect x="0" y="0" width="1342" height="386" rx="12" fill="#f6f1e7"/>
+<rect x="48" y="82" width="1276" height="105" rx="7" fill="#fdfbf6" stroke="#ded5c5" stroke-width="1"/>
+<rect x="48" y="213" width="1276" height="105" rx="7" fill="#fdfbf6" stroke="#ded5c5" stroke-width="1"/>
+<line x1="48" y1="191.5" x2="1324" y2="191.5" stroke="#e4dbc9" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="56" y1="40" x2="1316" y2="40" stroke="#c0392b" stroke-width="1" opacity="0.45"/>
+<text x="10" y="43" font-size="8" fill="#c0392b">+ rail</text>
+<circle cx="66.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="87.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="108.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="129.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="150.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="171.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="192.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="213.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="234.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="255.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="276.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="297.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="318.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="339.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="360.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="381.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="402.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="423.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="444.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="465.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="486.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="507.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="528.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="549.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="570.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="591.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="612.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="633.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="654.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="675.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="696.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="717.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="738.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="759.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="780.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="801.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="822.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="843.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="864.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="885.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="906.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="927.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="948.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="969.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="990.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1011.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1032.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1053.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1074.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1095.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1116.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1137.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1158.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1179.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1200.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1221.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1242.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1263.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1284.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1305.5" cy="40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<line x1="56" y1="58" x2="1316" y2="58" stroke="#2e86de" stroke-width="1" opacity="0.45"/>
+<text x="10" y="61" font-size="8" fill="#2e86de">- rail</text>
+<circle cx="66.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="87.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="108.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="129.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="150.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="171.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="192.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="213.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="234.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="255.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="276.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="297.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="318.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="339.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="360.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="381.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="402.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="423.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="444.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="465.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="486.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="507.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="528.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="549.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="570.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="591.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="612.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="633.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="654.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="675.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="696.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="717.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="738.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="759.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="780.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="801.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="822.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="843.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="864.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="885.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="906.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="927.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="948.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="969.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="990.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1011.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1032.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1053.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1074.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1095.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1116.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1137.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1158.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1179.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1200.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1221.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1242.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1263.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1284.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1305.5" cy="58" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<line x1="56" y1="326" x2="1316" y2="326" stroke="#c0392b" stroke-width="1" opacity="0.45"/>
+<text x="10" y="329" font-size="8" fill="#c0392b">+ rail</text>
+<circle cx="66.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="87.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="108.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="129.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="150.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="171.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="192.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="213.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="234.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="255.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="276.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="297.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="318.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="339.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="360.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="381.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="402.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="423.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="444.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="465.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="486.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="507.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="528.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="549.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="570.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="591.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="612.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="633.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="654.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="675.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="696.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="717.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="738.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="759.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="780.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="801.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="822.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="843.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="864.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="885.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="906.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="927.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="948.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="969.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="990.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1011.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1032.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1053.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1074.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1095.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1116.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1137.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1158.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1179.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1200.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1221.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1242.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1263.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1284.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1305.5" cy="326" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.9" opacity="0.7"/>
+<line x1="56" y1="344" x2="1316" y2="344" stroke="#2e86de" stroke-width="1" opacity="0.45"/>
+<text x="10" y="347" font-size="8" fill="#2e86de">- rail</text>
+<circle cx="66.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="87.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="108.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="129.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="150.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="171.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="192.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="213.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="234.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="255.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="276.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="297.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="318.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="339.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="360.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="381.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="402.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="423.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="444.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="465.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="486.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="507.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="528.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="549.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="570.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="591.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="612.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="633.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="654.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="675.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="696.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="717.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="738.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="759.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="780.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="801.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="822.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="843.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="864.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="885.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="906.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="927.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="948.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="969.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="990.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1011.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1032.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1053.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1074.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1095.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1116.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1137.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1158.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1179.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1200.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1221.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1242.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1263.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1284.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle cx="1305.5" cy="344" r="2.6" fill="#fff" stroke="#2e86de" stroke-width="0.9" opacity="0.7"/>
+<circle class="hole" cx="66.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="66.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="87.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="108.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="129.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="150.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="171.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="192.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="213.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="234.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="255.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="276.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="297.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="318.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="339.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="360.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="381.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="402.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="423.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="444.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="465.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="486.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="507.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="528.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="549.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="570.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="591.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="612.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="633.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="654.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="675.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="696.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="717.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="738.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="759.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="780.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="801.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="822.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="843.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="864.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="885.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="906.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="927.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="948.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="969.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="990.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1011.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1032.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1053.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1074.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1095.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1116.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1137.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1158.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1179.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1200.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1221.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1242.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1263.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1284.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="92" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="109" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="126" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="143" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="160" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="223" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="240" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="257" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="274" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<circle class="hole" cx="1305.5" cy="291" r="2.7" fill="#fff" stroke="#b3a893" stroke-width="0.8"/>
+<text x="26" y="95" font-size="9" fill="#6b6253">a</text>
+<text x="26" y="112" font-size="9" fill="#6b6253">b</text>
+<text x="26" y="129" font-size="9" fill="#6b6253">c</text>
+<text x="26" y="146" font-size="9" fill="#6b6253">d</text>
+<text x="26" y="163" font-size="9" fill="#6b6253">e</text>
+<text x="26" y="226" font-size="9" fill="#6b6253">f</text>
+<text x="26" y="243" font-size="9" fill="#6b6253">g</text>
+<text x="26" y="260" font-size="9" fill="#6b6253">h</text>
+<text x="26" y="277" font-size="9" fill="#6b6253">i</text>
+<text x="26" y="294" font-size="9" fill="#6b6253">j</text>
+<text x="66.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">1</text>
+<text x="66.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">1</text>
+<text x="150.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">5</text>
+<text x="150.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">5</text>
+<text x="255.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">10</text>
+<text x="255.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">10</text>
+<text x="360.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">15</text>
+<text x="360.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">15</text>
+<text x="465.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">20</text>
+<text x="465.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">20</text>
+<text x="570.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">25</text>
+<text x="570.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">25</text>
+<text x="675.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">30</text>
+<text x="675.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">30</text>
+<text x="780.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">35</text>
+<text x="780.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">35</text>
+<text x="885.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">40</text>
+<text x="885.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">40</text>
+<text x="990.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">45</text>
+<text x="990.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">45</text>
+<text x="1095.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">50</text>
+<text x="1095.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">50</text>
+<text x="1200.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">55</text>
+<text x="1200.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">55</text>
+<text x="1305.5" y="78" font-size="8" text-anchor="middle" fill="#6b6253">60</text>
+<text x="1305.5" y="311" font-size="8" text-anchor="middle" fill="#6b6253">60</text>
+<g id="components">
+<rect x="58" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="66.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">J1</text>
+<text x="66.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">PWR</text>
+<circle class="pin" data-net="VCC" cx="66.5" cy="160" r="4.3" fill="#3fa34d" stroke="#ffffff" stroke-width="1.2"><title>J1.1 → VCC @ 1e</title></circle>
+<text x="71.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="GND" cx="66.5" cy="223" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>J1.2 → GND @ 1f</title></circle>
+<text x="71.5" y="219" font-size="6.5" fill="#1f2937">2</text>
+<rect x="100" y="148" width="80" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="140" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">U1</text>
+<text x="140" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">NE555</text>
+<circle class="pin" data-net="GND" cx="108.5" cy="160" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>U1.1 → GND @ 3e</title></circle>
+<text x="113.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="TMR" cx="129.5" cy="160" r="4.3" fill="#d63384" stroke="#ffffff" stroke-width="1.2"><title>U1.2 → TMR @ 4e</title></circle>
+<text x="134.5" y="156" font-size="6.5" fill="#1f2937">2</text>
+<circle class="pin" data-net="OUT" cx="150.5" cy="160" r="4.3" fill="#f2a541" stroke="#ffffff" stroke-width="1.2"><title>U1.3 → OUT @ 5e</title></circle>
+<text x="155.5" y="156" font-size="6.5" fill="#1f2937">3</text>
+<circle class="pin" data-net="VCC" cx="171.5" cy="160" r="4.3" fill="#3fa34d" stroke="#ffffff" stroke-width="1.2"><title>U1.4 → VCC @ 6e</title></circle>
+<text x="176.5" y="156" font-size="6.5" fill="#1f2937">4</text>
+<circle class="pin" data-net="CTRL" cx="171.5" cy="223" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>U1.5 → CTRL @ 6f</title></circle>
+<text x="176.5" y="219" font-size="6.5" fill="#1f2937">5</text>
+<circle class="pin" data-net="TMR" cx="150.5" cy="223" r="4.3" fill="#d63384" stroke="#ffffff" stroke-width="1.2"><title>U1.6 → TMR @ 5f</title></circle>
+<text x="155.5" y="219" font-size="6.5" fill="#1f2937">6</text>
+<circle class="pin" data-net="DISCH" cx="129.5" cy="223" r="4.3" fill="#17a398" stroke="#ffffff" stroke-width="1.2"><title>U1.7 → DISCH @ 4f</title></circle>
+<text x="134.5" y="219" font-size="6.5" fill="#1f2937">7</text>
+<circle class="pin" data-net="VCC" cx="108.5" cy="223" r="4.3" fill="#3fa34d" stroke="#ffffff" stroke-width="1.2"><title>U1.8 → VCC @ 3f</title></circle>
+<text x="113.5" y="219" font-size="6.5" fill="#1f2937">8</text>
+<rect x="205" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="213.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">R1</text>
+<text x="213.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">RES</text>
+<circle class="pin" data-net="VCC" cx="213.5" cy="160" r="4.3" fill="#3fa34d" stroke="#ffffff" stroke-width="1.2"><title>R1.1 → VCC @ 8e</title></circle>
+<text x="218.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="DISCH" cx="213.5" cy="223" r="4.3" fill="#17a398" stroke="#ffffff" stroke-width="1.2"><title>R1.2 → DISCH @ 8f</title></circle>
+<text x="218.5" y="219" font-size="6.5" fill="#1f2937">2</text>
+<rect x="247" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="255.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">R2</text>
+<text x="255.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">RES</text>
+<circle class="pin" data-net="DISCH" cx="255.5" cy="160" r="4.3" fill="#17a398" stroke="#ffffff" stroke-width="1.2"><title>R2.1 → DISCH @ 10e</title></circle>
+<text x="260.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="TMR" cx="255.5" cy="223" r="4.3" fill="#d63384" stroke="#ffffff" stroke-width="1.2"><title>R2.2 → TMR @ 10f</title></circle>
+<text x="260.5" y="219" font-size="6.5" fill="#1f2937">2</text>
+<rect x="289" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="297.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">C1</text>
+<text x="297.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">CAP</text>
+<circle class="pin" data-net="TMR" cx="297.5" cy="160" r="4.3" fill="#d63384" stroke="#ffffff" stroke-width="1.2"><title>C1.1 → TMR @ 12e</title></circle>
+<text x="302.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="GND" cx="297.5" cy="223" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>C1.2 → GND @ 12f</title></circle>
+<text x="302.5" y="219" font-size="6.5" fill="#1f2937">2</text>
+<rect x="331" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="339.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">C2</text>
+<text x="339.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">CAP</text>
+<circle class="pin" data-net="CTRL" cx="339.5" cy="160" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>C2.1 → CTRL @ 14e</title></circle>
+<text x="344.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="GND" cx="339.5" cy="223" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>C2.2 → GND @ 14f</title></circle>
+<text x="344.5" y="219" font-size="6.5" fill="#1f2937">2</text>
+<rect x="373" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="381.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">R3</text>
+<text x="381.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">RES</text>
+<circle class="pin" data-net="OUT" cx="381.5" cy="160" r="4.3" fill="#f2a541" stroke="#ffffff" stroke-width="1.2"><title>R3.1 → OUT @ 16e</title></circle>
+<text x="386.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="LED_A" cx="381.5" cy="223" r="4.3" fill="#2e86de" stroke="#ffffff" stroke-width="1.2"><title>R3.2 → LED_A @ 16f</title></circle>
+<text x="386.5" y="219" font-size="6.5" fill="#1f2937">2</text>
+<rect x="415" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
+<text x="423.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">D1</text>
+<text x="423.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">LED</text>
+<circle class="pin" data-net="LED_A" cx="423.5" cy="160" r="4.3" fill="#2e86de" stroke="#ffffff" stroke-width="1.2"><title>D1.1 → LED_A @ 18e</title></circle>
+<text x="428.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="GND" cx="423.5" cy="223" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>D1.2 → GND @ 18f</title></circle>
+<text x="428.5" y="219" font-size="6.5" fill="#1f2937">2</text>
+</g>
+<g id="wires">
+<path class="wire" data-net="CTRL" d="M 171.5 240.0 Q 255.5 166.0 339.5 92.0" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>CTRL: 6g → 14a</title></path>
+<path class="wire" data-net="DISCH" d="M 129.5 240.0 Q 171.5 266.9 213.5 240.0" fill="none" stroke="#17a398" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>DISCH: 4g → 8g</title></path>
+<path class="wire" data-net="DISCH" d="M 129.5 257.0 Q 192.5 174.5 255.5 92.0" fill="none" stroke="#17a398" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>DISCH: 4h → 10a</title></path>
+<path class="wire" data-net="GND" d="M 66.5 240.0 Q 87.5 166.0 108.5 92.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1g → 3a</title></path>
+<path class="wire" data-net="GND" d="M 66.5 257.0 Q 182.0 289.1 297.5 240.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1h → 12g</title></path>
+<path class="wire" data-net="GND" d="M 66.5 274.0 Q 203.0 307.6 339.5 240.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1i → 14g</title></path>
+<path class="wire" data-net="GND" d="M 66.5 291.0 Q 245.0 327.5 423.5 240.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1j → 18g</title></path>
+<path class="wire" data-net="LED_A" d="M 381.5 240.0 Q 402.5 166.0 423.5 92.0" fill="none" stroke="#2e86de" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>LED_A: 16g → 18a</title></path>
+<path class="wire" data-net="OUT" d="M 150.5 92.0 Q 266.0 61.9 381.5 92.0" fill="none" stroke="#f2a541" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>OUT: 5a → 16a</title></path>
+<path class="wire" data-net="TMR" d="M 129.5 92.0 Q 140.0 166.0 150.5 240.0" fill="none" stroke="#d63384" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>TMR: 4a → 5g</title></path>
+<path class="wire" data-net="TMR" d="M 129.5 109.0 Q 192.5 174.5 255.5 240.0" fill="none" stroke="#d63384" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>TMR: 4b → 10g</title></path>
+<path class="wire" data-net="TMR" d="M 129.5 126.0 Q 213.5 64.1 297.5 92.0" fill="none" stroke="#d63384" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>TMR: 4c → 12a</title></path>
+<path class="wire" data-net="VCC" d="M 66.5 92.0 Q 119.0 66.3 171.5 92.0" fill="none" stroke="#3fa34d" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>VCC: 1a → 6a</title></path>
+<path class="wire" data-net="VCC" d="M 66.5 109.0 Q 87.5 174.5 108.5 240.0" fill="none" stroke="#3fa34d" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>VCC: 1b → 3g</title></path>
+<path class="wire" data-net="VCC" d="M 66.5 126.0 Q 140.0 64.9 213.5 92.0" fill="none" stroke="#3fa34d" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>VCC: 1c → 8a</title></path>
+</g>
+</svg>
+</div>
+<div class="card" style="margin-top:12px"><h2>搭建步骤</h2><ol class="steps"><li>插 <b>J1</b> <span class="dim">(PWR / a082c85e08ff1e3d)</span>：pin 1 → 1e；pin 2 → 1f</li><li>插 <b>U1</b> <span class="dim">(NE555 / eeef67dc4320df70)</span>：pin 1 → 3e；pin 2 → 4e；pin 3 → 5e；pin 4 → 6e；pin 5 → 6f；pin 6 → 5f；pin 7 → 4f；pin 8 → 3f</li><li>插 <b>R1</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 8e；pin 2 → 8f</li><li>插 <b>R2</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 10e；pin 2 → 10f</li><li>插 <b>C1</b> <span class="dim">(CAP / f11fd053052c204d)</span>：pin 1 → 12e；pin 2 → 12f</li><li>插 <b>C2</b> <span class="dim">(CAP / f11fd053052c204d)</span>：pin 1 → 14e；pin 2 → 14f</li><li>插 <b>R3</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 16e；pin 2 → 16f</li><li>插 <b>D1</b> <span class="dim">(LED / b157e921d148c061)</span>：pin 1 → 18e；pin 2 → 18f</li><li>跳线 <b>CTRL</b>：6g → 14a</li><li>跳线 <b>DISCH</b>：4g → 8g</li><li>跳线 <b>DISCH</b>：4h → 10a</li><li>跳线 <b>GND</b>：1g → 3a</li><li>跳线 <b>GND</b>：1h → 12g</li><li>跳线 <b>GND</b>：1i → 14g</li><li>跳线 <b>GND</b>：1j → 18g</li><li>跳线 <b>LED_A</b>：16g → 18a</li><li>跳线 <b>OUT</b>：5a → 16a</li><li>跳线 <b>TMR</b>：4a → 5g</li><li>跳线 <b>TMR</b>：4b → 10g</li><li>跳线 <b>TMR</b>：4c → 12a</li><li>跳线 <b>VCC</b>：1a → 6a</li><li>跳线 <b>VCC</b>：1b → 3g</li><li>跳线 <b>VCC</b>：1c → 8a</li></ol></div>
+
+<div class="tables"><div class="card"><h2>网络（点击高亮）</h2><ul><li class="net" data-net="CTRL"><span class="swatch" style="background:#e4572e"></span><b>CTRL</b> <span class="dim">2 脚 · 1 根跳线</span><div class="netdetail">U1.5, C2.1<br>跳线: 6g→14a</div></li><li class="net" data-net="DISCH"><span class="swatch" style="background:#17a398"></span><b>DISCH</b> <span class="dim">3 脚 · 2 根跳线</span><div class="netdetail">U1.7, R1.2, R2.1<br>跳线: 4g→8g 4h→10a</div></li><li class="net" data-net="GND"><span class="swatch" style="background:#7b61ff"></span><b>GND</b> <span class="dim">5 脚 · 4 根跳线</span><div class="netdetail">J1.2, U1.1, C1.2, C2.2, D1.2<br>跳线: 1g→3a 1h→12g 1i→14g 1j→18g</div></li><li class="net" data-net="LED_A"><span class="swatch" style="background:#2e86de"></span><b>LED_A</b> <span class="dim">2 脚 · 1 根跳线</span><div class="netdetail">R3.2, D1.1<br>跳线: 16g→18a</div></li><li class="net" data-net="OUT"><span class="swatch" style="background:#f2a541"></span><b>OUT</b> <span class="dim">2 脚 · 1 根跳线</span><div class="netdetail">U1.3, R3.1<br>跳线: 5a→16a</div></li><li class="net" data-net="TMR"><span class="swatch" style="background:#d63384"></span><b>TMR</b> <span class="dim">4 脚 · 3 根跳线</span><div class="netdetail">U1.2, U1.6, R2.2, C1.1<br>跳线: 4a→5g 4b→10g 4c→12a</div></li><li class="net" data-net="VCC"><span class="swatch" style="background:#3fa34d"></span><b>VCC</b> <span class="dim">4 脚 · 3 根跳线</span><div class="netdetail">J1.1, U1.4, U1.8, R1.1<br>跳线: 1a→6a 1b→3g 1c→8a</div></li></ul></div>
+<div class="card"><h2>器件与引脚</h2><ul><li><b>J1</b> <span class="dim">PWR · gap2</span><div class="netdetail">pin 1 → 1e (VCC)；pin 2 → 1f (GND)</div></li><li><b>U1</b> <span class="dim">NE555 · dip</span><div class="netdetail">pin 1 → 3e (GND)；pin 2 → 4e (TMR)；pin 3 → 5e (OUT)；pin 4 → 6e (VCC)；pin 5 → 6f (CTRL)；pin 6 → 5f (TMR)；pin 7 → 4f (DISCH)；pin 8 → 3f (VCC)</div></li><li><b>R1</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 8e (VCC)；pin 2 → 8f (DISCH)</div></li><li><b>R2</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 10e (DISCH)；pin 2 → 10f (TMR)</div></li><li><b>C1</b> <span class="dim">CAP · gap2</span><div class="netdetail">pin 1 → 12e (TMR)；pin 2 → 12f (GND)</div></li><li><b>C2</b> <span class="dim">CAP · gap2</span><div class="netdetail">pin 1 → 14e (CTRL)；pin 2 → 14f (GND)</div></li><li><b>R3</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 16e (OUT)；pin 2 → 16f (LED_A)</div></li><li><b>D1</b> <span class="dim">LED · gap2</span><div class="netdetail">pin 1 → 18e (LED_A)；pin 2 → 18f (GND)</div></li></ul>
+<p class="dim" style="font-size:11px">规则：2 脚器件跨中心沟；3 脚器件并排；≥4 脚器件按 DIP 跨沟摆放。跳线由 BreadMap 自动规划，并已做连通性自检。</p></div></div>
+</main>
+<script>
+document.querySelectorAll('li.net').forEach(function(li){li.addEventListener('click',function(){var net=li.getAttribute('data-net');var svg=document.getElementById('board');var on=li.classList.toggle('selected');document.querySelectorAll('li.net').forEach(function(x){if(x!==li)x.classList.remove('selected');});if(on){document.body.classList.add('focus');svg.querySelectorAll('.wire,.pin').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-net')===net);});}else{document.body.classList.remove('focus');svg.querySelectorAll('.active').forEach(function(el){el.classList.remove('active');});}});});
+</script>
+</body></html>

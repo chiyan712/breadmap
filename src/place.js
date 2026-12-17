@@ -7,6 +7,7 @@
 
 const ROWS_TOP = ['a', 'b', 'c', 'd', 'e'];
 const ROWS_BOT = ['f', 'g', 'h', 'i', 'j'];
+const { comparePins } = require('./netlist');
 
 function pinAt(pin, col, row) {
   return { num: pin.num, name: pin.name, net: pin.net, col: col, row: row, hole: String(col) + row };
@@ -25,7 +26,9 @@ function placeComponents(components, board) {
   let cursor = 1;
 
   for (const comp of components) {
-    const n = comp.pins.length;
+    // always place by pin NUMBER (1,2,…): DIP pin 1 lands top-left, pin 1 of a 2-pin part in row e
+    const compPins = comp.pins.slice().sort(comparePins);
+    const n = compPins.length;
     if (n === 0) continue;
     let kind;
     const pins = [];
@@ -35,21 +38,21 @@ function placeComponents(components, board) {
       kind = 'gap2';
       width = 1;
       if (cursor + width - 1 > cols) throw overflow(comp);
-      pins.push(pinAt(comp.pins[0], cursor, 'e'));
-      pins.push(pinAt(comp.pins[1], cursor, 'f'));
+      pins.push(pinAt(compPins[0], cursor, 'e'));
+      pins.push(pinAt(compPins[1], cursor, 'f'));
       cursor += width + 1;
     } else if (n === 3) {
       kind = 'inline3';
       width = 3;
       if (cursor + width - 1 > cols) throw overflow(comp);
-      comp.pins.forEach(function (p, i) { pins.push(pinAt(p, cursor + i, 'd')); });
+      compPins.forEach(function (p, i) { pins.push(pinAt(p, cursor + i, 'd')); });
       cursor += width + 1;
     } else {
       kind = 'dip';
       const half = Math.ceil(n / 2);
       width = half;
       if (cursor + width - 1 > cols) throw overflow(comp);
-      comp.pins.forEach(function (p, i) {
+      compPins.forEach(function (p, i) {
         if (i < half) pins.push(pinAt(p, cursor + i, 'e'));
         else pins.push(pinAt(p, cursor + (half - 1) - (i - half), 'f'));
       });

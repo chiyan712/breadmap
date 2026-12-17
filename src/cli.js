@@ -7,6 +7,7 @@ const { createBoard } = require('./breadboard');
 const { placeComponents } = require('./place');
 const { planWires } = require('./wire');
 const { checkDesign } = require('./check');
+const { resolveBoard } = require('./support');
 const { renderHtml } = require('./render');
 const pkg = require('../package.json');
 
@@ -16,25 +17,28 @@ function usage() {
     '把嘉立创EDA专业版 .eprj3 工程转换成面包板接线图，并做连通性自检。',
     '',
     '用法:',
-    '  breadmap build <工程目录|.eprj3> [-o out.html] [--json]',
-    '  breadmap list  <工程目录|.eprj3>',
-    '  breadmap check <工程目录|.eprj3>',
+    '  breadmap build <工程目录|.eprj3> [-o out.html] [--board 830] [--json]',
+    '  breadmap list  <工程目录|.eprj3> [--board 830]',
+    '  breadmap check <工程目录|.eprj3> [--board 830]',
     '',
     '选项:',
     '  -o, --out <file>   输出 HTML 路径 (默认 ./breadboard.html)',
+    '  --board <model>    面包板型号，目前只支持 830 孔 (默认 830)',
     '  --json             把完整结果按 JSON 打印到标准输出',
     '  -v, --version      版本号',
     '  -h, --help         帮助'
   ].join('\n');
 }
 
-function buildModel(project) {
+function buildModel(project, options) {
+  const opts = options || {};
+  const def = resolveBoard(opts.board);
   const netlist = projectNetlist(project);
-  const board = createBoard(60);
+  const board = createBoard(def.cols);
   const placed = placeComponents(netlist.components, board);
   const plan = planWires(placed, netlist, board);
   const check = checkDesign(placed, plan, netlist, board);
-  return { netlist: netlist, board: board, placed: placed, plan: plan, check: check };
+  return { boardModel: def.id, netlist: netlist, board: board, placed: placed, plan: plan, check: check };
 }
 
 function summaryLines(model) {
@@ -47,6 +51,11 @@ function summaryLines(model) {
   } else {
     lines.push('  自检: FAIL — ' + model.check.errors.length + ' 个问题');
     for (const e of model.check.errors) lines.push('    [' + e.code + '] ' + e.message);
+  }
+  const warnings = model.check.warnings || [];
+  if (warnings.length) {
+    lines.push('  提醒: ' + warnings.length + ' 条');
+    for (const w of warnings) lines.push('    [' + w.code + '] ' + w.message);
   }
   return lines;
 }
@@ -75,9 +84,11 @@ function run(argv) {
   let project = null;
   let out = null;
   let json = false;
+  let boardName = null;
   for (let i = 0; i < args.length; i += 1) {
     const a = args[i];
     if (a === '-o' || a === '--out') { out = args[i + 1]; i += 1; }
+    else if (a === '--board') { boardName = args[i + 1]; i += 1; }
     else if (a === '--json') json = true;
     else if (a === '-h' || a === '--help') { console.log(usage()); return 0; }
     else if (!a.startsWith('-')) project = a;
@@ -87,11 +98,11 @@ function run(argv) {
 
   let model;
   try {
-    model = buildModel(project);
+    model = buildModel(project, { board: boardName });
   } catch (e) {
     console.error('BreadMap 出错: ' + e.message);
     if (process.env.BREADMAP_DEBUG) console.error(e.stack);
-    return 1;
+    return e.code === 'EBOARD' ? 2 : 1;
   }
 
   if (cmd === 'list') {
@@ -101,7 +112,7 @@ function run(argv) {
   }
 
   if (cmd === 'check') {
-    if (json) { console.log(JSON.stringify({ ok: model.check.ok, errors: model.check.errors, stats: model.check.stats }, null, 2)); return model.check.ok ? 0 : 1; }
+    if (json) { console.log(JSON.stringify({ ok: model.check.ok, errors: model.check.errors, warnings: model.check.warnings, stats: model.check.stats }, null, 2)); return model.check.ok ? 0 : 1; }
     const lines = summaryLines(model);
     console.log(lines.join('\n'));
     return model.check.ok ? 0 : 1;

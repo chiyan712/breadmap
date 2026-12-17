@@ -14,6 +14,8 @@ const { placeComponents } = require('../src/place');
 const { planWires } = require('../src/wire');
 const { checkDesign } = require('../src/check');
 const { renderHtml } = require('../src/render');
+const { runRules } = require('../src/rules');
+const { resolveBoard } = require('../src/support');
 
 const fixture = function (name) { return path.join(__dirname, 'fixtures', name); };
 const bin = path.join(__dirname, '..', 'bin', 'breadmap.js');
@@ -92,7 +94,7 @@ test('placement: a 3-pin part sits inline on row d', function () {
 });
 
 test('every fixture passes the breadboard self-check', function () {
-  for (const name of ['blink', 'divider', 'rc-lowpass']) {
+  for (const name of ['blink', 'divider', 'rc-lowpass', '555-blink']) {
     const m = build(name);
     assert.equal(m.check.ok, true, name + ' failed: ' + JSON.stringify(m.check.errors));
   }
@@ -175,3 +177,118 @@ test('parseRecordLine handles the trailing pipe and empty body', function () {
   const r2 = parseRecordLine('{"type":"OBJ","ticket":2,"id":"o1"}|||');
   assert.equal(r2.body, null);
 });
+
+// ---- 555 fixture & support/rules coverage ---------------------------------
+
+test('555-blink: 8 parts, 22 pins, 7 nets, no unconnected pins', function () {
+  const nl = projectNetlist(fixture('555-blink'));
+  assert.equal(nl.components.length, 8);
+  assert.equal(nl.components.reduce(function (s, c) { return s + c.pins.length; }, 0), 22);
+  assert.equal(nl.nets.length, 7);
+  assert.equal(nl.unconnected.length, 0);
+  assert.equal(nl.duplicates.length, 0);
+  const byName = new Map(nl.nets.map(function (n) { return [n.name, n]; }));
+  assert.deepEqual(pinsOf(byName.get('VCC')), ['J1.1', 'R1.1', 'U1.4', 'U1.8']);
+  assert.deepEqual(pinsOf(byName.get('GND')), ['C1.2', 'C2.2', 'D1.2', 'J1.2', 'U1.1']);
+  assert.deepEqual(pinsOf(byName.get('TMR')), ['C1.1', 'R2.2', 'U1.2', 'U1.6']);
+  assert.deepEqual(pinsOf(byName.get('DISCH')), ['R1.2', 'R2.1', 'U1.7']);
+  assert.deepEqual(pinsOf(byName.get('OUT')), ['R3.1', 'U1.3']);
+  assert.deepEqual(pinsOf(byName.get('LED_A')), ['D1.1', 'R3.2']);
+  assert.deepEqual(pinsOf(byName.get('CTRL')), ['C2.1', 'U1.5']);
+});
+
+test('555-blink: U1 pin numbers come out in natural order 1..8', function () {
+  const nl = projectNetlist(fixture('555-blink'));
+  const u1 = nl.components.find(function (c) { return c.ref === 'U1'; });
+  assert.deepEqual(u1.pins.map(function (p) { return p.num; }), ['1', '2', '3', '4', '5', '6', '7', '8']);
+});
+
+test('555-blink: U1 is placed as a DIP with pin 1 top-left and pin 8 bottom-left', function () {
+  const m = build('555-blink');
+  const u1 = m.placed.parts.find(function (p) { return p.ref === 'U1'; });
+  assert.equal(u1.kind, 'dip');
+  assert.deepEqual(u1.pins.map(function (p) { return p.hole; }), ['3e', '4e', '5e', '6e', '6f', '5f', '4f', '3f']);
+  assert.equal(u1.pins[0].num, '1');
+  assert.equal(u1.pins[7].num, '8');
+  assert.equal(m.check.warnings.length, 0, JSON.stringify(m.check.warnings));
+});
+
+test('resolveBoard: defaults to 830 and rejects other models with EBOARD', function () {
+  assert.equal(resolveBoard().id, '830');
+  assert.equal(resolveBoard('830').cols, 60);
+  assert.throws(function () { resolveBoard('400'); }, function (e) { return e.code === 'EBOARD'; });
+});
+
+test('rules: reversed polarity is a warning, correct polarity is silent', function () {
+  const bad = runRules({
+    components: [{ ref: 'D1', device: 'LED', pins: [{ num: '1', name: 'A', net: 'GND' }, { num: '2', name: 'K', net: 'VCC' }] }],
+    nets: [], unconnected: [], duplicates: []
+  });
+  const pol = bad.warnings.filter(function (w) { return w.code === 'POLARITY_SUSPECT'; });
+  assert.equal(pol.length, 2, JSON.stringify(bad.warnings));
+  const ok = runRules({
+    components: [{ ref: 'D1', device: 'LED', pins: [{ num: '1', name: 'A', net: 'VCC' }, { num: '2', name: 'K', net: 'GND' }] }],
+    nets: [], unconnected: [], duplicates: []
+  });
+  assert.equal(ok.warnings.length, 0);
+});
+
+test('rules: duplicate designator is an error', function () {
+  const r = runRules({
+    components: [],
+    nets: [],
+    unconnected: [],
+    duplicates: [{ ref: 'R1', count: 2, schematic: 'Schematic1', sheet: 'P1' }]
+  });
+  assert.ok(r.errors.some(function (e) { return e.code === 'DUP_REF' && e.ref === 'R1'; }), JSON.stringify(r.errors));
+});
+
+test('rules: an unconnected pin is reported once as a warning', function () {
+  const r = runRules({
+    components: [{ ref: 'R1', device: 'RES', pins: [{ num: '1', name: '1', net: 'A' }, { num: '2', name: '2', net: null }] }],
+    nets: [], duplicates: [],
+    unconnected: [{ ref: 'R1', num: '2', name: '2' }]
+  });
+  const u = r.warnings.filter(function (w) { return w.code === 'UNCONNECTED_PIN'; });
+  assert.equal(u.length, 1, JSON.stringify(r.warnings));
+  assert.equal(r.errors.length, 0);
+});
+
+test('rules: a part the placer cannot honestly place is an error', function () {
+  const pins = [1, 2, 3, 4, 5].map(function (n) { return { num: String(n), name: String(n), net: null }; });
+  const r = runRules({ components: [{ ref: 'X1', device: '5PIN', pins: pins }], nets: [], unconnected: [], duplicates: [] });
+  assert.ok(r.errors.some(function (e) { return e.code === 'UNSUPPORTED_PART' && e.ref === 'X1'; }), JSON.stringify(r.errors));
+});
+
+test('self-check catches two pins of one part on the same breadboard node', function () {
+  const board = createBoard(60);
+  const netlist = {
+    name: 't',
+    components: [{ ref: 'R9', device: 'RES', pins: [{ num: '1', name: '1', net: 'A' }, { num: '2', name: '2', net: 'A' }] }],
+    nets: [{ name: 'A', pins: [{ ref: 'R9', num: '1' }, { ref: 'R9', num: '2' }] }],
+    unconnected: [], duplicates: []
+  };
+  const placed = { parts: [{ ref: 'R9', kind: 'gap2', pins: [
+    { num: '1', name: '1', net: 'A', hole: '1e' }, { num: '2', name: '2', net: 'A', hole: '1e' }
+  ] }] };
+  const chk = checkDesign(placed, { wires: [] }, netlist, board);
+  assert.equal(chk.ok, false);
+  assert.ok(chk.errors.some(function (e) { return e.code === 'PIN_SHORT'; }), JSON.stringify(chk.errors));
+});
+
+test('CLI --board rejects an unknown board with exit code 2', function () {
+  let status = null;
+  let stderr = '';
+  try {
+    execFileSync(process.execPath, [bin, 'check', fixture('555-blink'), '--board', '400'], { encoding: 'utf8', stdio: 'pipe' });
+  } catch (e) { status = e.status; stderr = String(e.stderr || ''); }
+  assert.equal(status, 2);
+  assert.ok(stderr.indexOf('unsupported breadboard') >= 0, stderr);
+});
+
+test('CLI check on 555-blink exits 0 and reports PASS', function () {
+  const out = execFileSync(process.execPath, [bin, 'check', fixture('555-blink'), '--board', '830'], { encoding: 'utf8' });
+  assert.ok(out.indexOf('PASS') >= 0, out);
+  assert.ok(out.indexOf('8 · 引脚 22') >= 0, out);
+});
+

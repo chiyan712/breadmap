@@ -183,6 +183,9 @@ function renderHtml(model) {
   const checkBox = model.check.ok
     ? '<span class="ok">✓ 自检通过</span>（由面包板连接反推的网表与原理图完全一致）'
     : '<span class="bad">✗ 自检失败</span><ul>' + model.check.errors.map(function (e) { return '<li>' + esc(e.message) + '</li>'; }).join('') + '</ul>';
+  const warnBox = (model.check.warnings && model.check.warnings.length)
+    ? '<div class="card" style="margin-top:12px"><h2>提醒（不阻塞自检）</h2><ul>' + model.check.warnings.map(function (w) { return '<li class="dim">[' + esc(w.code) + '] ' + esc(w.message) + '</li>'; }).join('') + '</ul></div>'
+    : '';
 
   const html = [];
   html.push('<!doctype html>');
@@ -212,6 +215,7 @@ function renderHtml(model) {
   html.push(svg.join('\n'));
   html.push('</div>');
   html.push(stepCard);
+  html.push(warnBox);
   html.push('<div class="tables"><div class="card"><h2>网络（点击高亮）</h2><ul>' + netRows.join('') + '</ul></div>');
   html.push('<div class="card"><h2>器件与引脚</h2><ul>' + compRows.join('') + '</ul>');
   html.push('<p class="dim" style="font-size:11px">规则：2 脚器件跨中心沟；3 脚器件并排；≥4 脚器件按 DIP 跨沟摆放。跳线由 BreadMap 自动规划，并已做连通性自检。</p></div></div>');

@@ -915,10 +915,10 @@ body.focus .pin{opacity:0.25}body.focus .pin.active{opacity:1}
 <rect x="58" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
 <text x="66.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">J1</text>
 <text x="66.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">J1</text>
-<circle class="pin" data-net="GND" cx="66.5" cy="160" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>J1.2 → GND @ 1e</title></circle>
-<text x="71.5" y="156" font-size="6.5" fill="#1f2937">2</text>
-<circle class="pin" data-net="SIG_IN" cx="66.5" cy="223" r="4.3" fill="#17a398" stroke="#ffffff" stroke-width="1.2"><title>J1.1 → SIG_IN @ 1f</title></circle>
-<text x="71.5" y="219" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="SIG_IN" cx="66.5" cy="160" r="4.3" fill="#17a398" stroke="#ffffff" stroke-width="1.2"><title>J1.1 → SIG_IN @ 1e</title></circle>
+<text x="71.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="GND" cx="66.5" cy="223" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>J1.2 → GND @ 1f</title></circle>
+<text x="71.5" y="219" font-size="6.5" fill="#1f2937">2</text>
 <rect x="100" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
 <text x="108.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">R1</text>
 <text x="108.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">RES</text>
@@ -929,30 +929,31 @@ body.focus .pin{opacity:0.25}body.focus .pin.active{opacity:1}
 <rect x="142" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
 <text x="150.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">C1</text>
 <text x="150.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">CAP</text>
-<circle class="pin" data-net="GND" cx="150.5" cy="160" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>C1.2 → GND @ 5e</title></circle>
-<text x="155.5" y="156" font-size="6.5" fill="#1f2937">2</text>
-<circle class="pin" data-net="SIG_OUT" cx="150.5" cy="223" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>C1.1 → SIG_OUT @ 5f</title></circle>
-<text x="155.5" y="219" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="SIG_OUT" cx="150.5" cy="160" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>C1.1 → SIG_OUT @ 5e</title></circle>
+<text x="155.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="GND" cx="150.5" cy="223" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>C1.2 → GND @ 5f</title></circle>
+<text x="155.5" y="219" font-size="6.5" fill="#1f2937">2</text>
 <rect x="184" y="148" width="17" height="87" rx="4" fill="#1f2937" opacity="0.92"/>
 <text x="192.5" y="194.5" font-size="10" font-weight="700" text-anchor="middle" fill="#f8fafc">J2</text>
 <text x="192.5" y="205.5" font-size="7" text-anchor="middle" fill="#cbd5e1">J2</text>
-<circle class="pin" data-net="GND" cx="192.5" cy="160" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>J2.2 → GND @ 7e</title></circle>
-<text x="197.5" y="156" font-size="6.5" fill="#1f2937">2</text>
-<circle class="pin" data-net="SIG_OUT" cx="192.5" cy="223" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>J2.1 → SIG_OUT @ 7f</title></circle>
-<text x="197.5" y="219" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="SIG_OUT" cx="192.5" cy="160" r="4.3" fill="#7b61ff" stroke="#ffffff" stroke-width="1.2"><title>J2.1 → SIG_OUT @ 7e</title></circle>
+<text x="197.5" y="156" font-size="6.5" fill="#1f2937">1</text>
+<circle class="pin" data-net="GND" cx="192.5" cy="223" r="4.3" fill="#e4572e" stroke="#ffffff" stroke-width="1.2"><title>J2.2 → GND @ 7f</title></circle>
+<text x="197.5" y="219" font-size="6.5" fill="#1f2937">2</text>
 </g>
 <g id="wires">
-<path class="wire" data-net="GND" d="M 66.5 92.0 Q 108.5 67.1 150.5 92.0" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1a → 5a</title></path>
-<path class="wire" data-net="GND" d="M 66.5 109.0 Q 129.5 65.6 192.5 92.0" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1b → 7a</title></path>
-<path class="wire" data-net="SIG_IN" d="M 66.5 240.0 Q 87.5 166.0 108.5 92.0" fill="none" stroke="#17a398" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>SIG_IN: 1g → 3a</title></path>
-<path class="wire" data-net="SIG_OUT" d="M 108.5 240.0 Q 129.5 265.5 150.5 240.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>SIG_OUT: 3g → 5g</title></path>
-<path class="wire" data-net="SIG_OUT" d="M 108.5 257.0 Q 150.5 283.9 192.5 240.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>SIG_OUT: 3h → 7g</title></path>
+<path class="wire" data-net="GND" d="M 66.5 240.0 Q 108.5 266.9 150.5 240.0" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1g → 5g</title></path>
+<path class="wire" data-net="GND" d="M 66.5 257.0 Q 129.5 285.4 192.5 240.0" fill="none" stroke="#e4572e" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>GND: 1h → 7g</title></path>
+<path class="wire" data-net="SIG_IN" d="M 66.5 92.0 Q 87.5 68.5 108.5 92.0" fill="none" stroke="#17a398" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>SIG_IN: 1a → 3a</title></path>
+<path class="wire" data-net="SIG_OUT" d="M 108.5 240.0 Q 129.5 166.0 150.5 92.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>SIG_OUT: 3g → 5a</title></path>
+<path class="wire" data-net="SIG_OUT" d="M 108.5 257.0 Q 150.5 174.5 192.5 92.0" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"><title>SIG_OUT: 3h → 7a</title></path>
 </g>
 </svg>
 </div>
-<div class="card" style="margin-top:12px"><h2>搭建步骤</h2><ol class="steps"><li>插 <b>J1</b> <span class="dim">(J1 / 7fa5a04a3b36a247)</span>：pin 2 → 1e；pin 1 → 1f</li><li>插 <b>R1</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 3e；pin 2 → 3f</li><li>插 <b>C1</b> <span class="dim">(CAP / f11fd053052c204d)</span>：pin 2 → 5e；pin 1 → 5f</li><li>插 <b>J2</b> <span class="dim">(J2 / 7fa5a04a3b36a247)</span>：pin 2 → 7e；pin 1 → 7f</li><li>跳线 <b>GND</b>：1a → 5a</li><li>跳线 <b>GND</b>：1b → 7a</li><li>跳线 <b>SIG_IN</b>：1g → 3a</li><li>跳线 <b>SIG_OUT</b>：3g → 5g</li><li>跳线 <b>SIG_OUT</b>：3h → 7g</li></ol></div>
-<div class="tables"><div class="card"><h2>网络（点击高亮）</h2><ul><li class="net" data-net="GND"><span class="swatch" style="background:#e4572e"></span><b>GND</b> <span class="dim">3 脚 · 2 根跳线</span><div class="netdetail">J1.2, C1.2, J2.2<br>跳线: 1a→5a 1b→7a</div></li><li class="net" data-net="SIG_IN"><span class="swatch" style="background:#17a398"></span><b>SIG_IN</b> <span class="dim">2 脚 · 1 根跳线</span><div class="netdetail">J1.1, R1.1<br>跳线: 1g→3a</div></li><li class="net" data-net="SIG_OUT"><span class="swatch" style="background:#7b61ff"></span><b>SIG_OUT</b> <span class="dim">3 脚 · 2 根跳线</span><div class="netdetail">R1.2, C1.1, J2.1<br>跳线: 3g→5g 3h→7g</div></li></ul></div>
-<div class="card"><h2>器件与引脚</h2><ul><li><b>J1</b> <span class="dim">J1 · gap2</span><div class="netdetail">pin 2 → 1e (GND)；pin 1 → 1f (SIG_IN)</div></li><li><b>R1</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 3e (SIG_IN)；pin 2 → 3f (SIG_OUT)</div></li><li><b>C1</b> <span class="dim">CAP · gap2</span><div class="netdetail">pin 2 → 5e (GND)；pin 1 → 5f (SIG_OUT)</div></li><li><b>J2</b> <span class="dim">J2 · gap2</span><div class="netdetail">pin 2 → 7e (GND)；pin 1 → 7f (SIG_OUT)</div></li></ul>
+<div class="card" style="margin-top:12px"><h2>搭建步骤</h2><ol class="steps"><li>插 <b>J1</b> <span class="dim">(J1 / 7fa5a04a3b36a247)</span>：pin 1 → 1e；pin 2 → 1f</li><li>插 <b>R1</b> <span class="dim">(RES / 6fc3a9e2015d7e9d)</span>：pin 1 → 3e；pin 2 → 3f</li><li>插 <b>C1</b> <span class="dim">(CAP / f11fd053052c204d)</span>：pin 1 → 5e；pin 2 → 5f</li><li>插 <b>J2</b> <span class="dim">(J2 / 7fa5a04a3b36a247)</span>：pin 1 → 7e；pin 2 → 7f</li><li>跳线 <b>GND</b>：1g → 5g</li><li>跳线 <b>GND</b>：1h → 7g</li><li>跳线 <b>SIG_IN</b>：1a → 3a</li><li>跳线 <b>SIG_OUT</b>：3g → 5a</li><li>跳线 <b>SIG_OUT</b>：3h → 7a</li></ol></div>
+
+<div class="tables"><div class="card"><h2>网络（点击高亮）</h2><ul><li class="net" data-net="GND"><span class="swatch" style="background:#e4572e"></span><b>GND</b> <span class="dim">3 脚 · 2 根跳线</span><div class="netdetail">J1.2, C1.2, J2.2<br>跳线: 1g→5g 1h→7g</div></li><li class="net" data-net="SIG_IN"><span class="swatch" style="background:#17a398"></span><b>SIG_IN</b> <span class="dim">2 脚 · 1 根跳线</span><div class="netdetail">J1.1, R1.1<br>跳线: 1a→3a</div></li><li class="net" data-net="SIG_OUT"><span class="swatch" style="background:#7b61ff"></span><b>SIG_OUT</b> <span class="dim">3 脚 · 2 根跳线</span><div class="netdetail">R1.2, C1.1, J2.1<br>跳线: 3g→5a 3h→7a</div></li></ul></div>
+<div class="card"><h2>器件与引脚</h2><ul><li><b>J1</b> <span class="dim">J1 · gap2</span><div class="netdetail">pin 1 → 1e (SIG_IN)；pin 2 → 1f (GND)</div></li><li><b>R1</b> <span class="dim">RES · gap2</span><div class="netdetail">pin 1 → 3e (SIG_IN)；pin 2 → 3f (SIG_OUT)</div></li><li><b>C1</b> <span class="dim">CAP · gap2</span><div class="netdetail">pin 1 → 5e (SIG_OUT)；pin 2 → 5f (GND)</div></li><li><b>J2</b> <span class="dim">J2 · gap2</span><div class="netdetail">pin 1 → 7e (SIG_OUT)；pin 2 → 7f (GND)</div></li></ul>
 <p class="dim" style="font-size:11px">规则：2 脚器件跨中心沟；3 脚器件并排；≥4 脚器件按 DIP 跨沟摆放。跳线由 BreadMap 自动规划，并已做连通性自检。</p></div></div>
 </main>
 <script>
