@@ -207,7 +207,7 @@ npm run demo
 | G8 | 设计规则：极性、重复位号、未接引脚、不支持的封装、面包板型号 | `src/rules.js` `src/support.js` + 对应用例 | ✅ 已验证 |
 | G9 | 排障闭环：观测 JSON → 重推网络 → 逐脚比较 → 最少修复步骤；不确定不猜 | `src/observe.js` `src/diagnose.js` + 10 个 diagnose 用例 + `examples/*.simulated.json` | ✅ 已用模拟观测验证（未做实物） |
 | G10 | HTML 联动：错误画进接线图（红圈/橙圈），点问题条高亮对应引脚 | render 用例 + `examples/555-blink.diagnosed-broken.breadboard.html` | ✅ 已验证 |
-| G7 | 演示视频 3–5 分钟：读工程 → 出图 → 演示接错自检报红 | [docs/breadmap-demo.mp4](docs/breadmap-demo.mp4)（3 分 04 秒，183.7s，1920×1080@30） | ✅ 已完成 |
+| G7 | 演示视频 3–5 分钟：读工程 → 出图 → 演示接错自检报红 | [docs/breadmap-demo.mp4](docs/breadmap-demo.mp4)（3 分 04 秒，183.8s，1920×1080@30） | ✅ 已完成 |
 
 ## 7. 工作原理
 
