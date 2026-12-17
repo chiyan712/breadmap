@@ -2,6 +2,8 @@
 
 > 嘉立创EDA AI 生态热身赛 · 工具生态赛道 · 话题 `#嘉立创EDA AI生态热身赛`
 > 零第三方依赖的 Node.js CLI：只读 `.eprj3` 工程，输出 **单文件交互式面包板接线图 + 搭建步骤 + 连通性自检报告**。
+>
+> 🎬 演示视频（3 分 04 秒，[docs/breadmap-demo.mp4](docs/breadmap-demo.mp4)，由代码逐帧渲染 + 合成旁白）：读工程 → 自动摆放 → 规划跳线 → 反推自检 → 接错排障 → 画进 HTML。
 
 ## 1. 场景与痛点
 
@@ -205,7 +207,7 @@ npm run demo
 | G8 | 设计规则：极性、重复位号、未接引脚、不支持的封装、面包板型号 | `src/rules.js` `src/support.js` + 对应用例 | ✅ 已验证 |
 | G9 | 排障闭环：观测 JSON → 重推网络 → 逐脚比较 → 最少修复步骤；不确定不猜 | `src/observe.js` `src/diagnose.js` + 10 个 diagnose 用例 + `examples/*.simulated.json` | ✅ 已用模拟观测验证（未做实物） |
 | G10 | HTML 联动：错误画进接线图（红圈/橙圈），点问题条高亮对应引脚 | render 用例 + `examples/555-blink.diagnosed-broken.breadboard.html` | ✅ 已验证 |
-| G7 | 演示视频 3–5 分钟：读工程 → 出图 → 演示接错自检报红 | 提交时附视频链接 | ⏳ 待录 |
+| G7 | 演示视频 3–5 分钟：读工程 → 出图 → 演示接错自检报红 | [docs/breadmap-demo.mp4](docs/breadmap-demo.mp4)（3 分 04 秒，183.7s，1920×1080@30） | ✅ 已完成 |
 
 ## 7. 工作原理
 
@@ -248,6 +250,7 @@ test/breadmap.test.js  39 个 node:test 用例
 examples/             四个夹具生成的 HTML 接线图样例 + 555 模拟观测 JSON + 带诊断标注的 HTML
 .github/workflows/ci.yml  GitHub Actions：Node 18/20/22/24 上 npm test + npm run demo
 test/fixtures/{blink,divider,rc-lowpass,555-blink}  四个真实 .eprj3 夹具
+docs/breadmap-demo.mp4  演示视频（Canvas 逐帧渲染 + 旁白/配乐合成，非录屏）
 ```
 
 ## 10. 许可与致谢
