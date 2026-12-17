@@ -16,6 +16,8 @@ const { checkDesign } = require('../src/check');
 const { renderHtml } = require('../src/render');
 const { runRules } = require('../src/rules');
 const { resolveBoard } = require('../src/support');
+const { normalizeObservation } = require('../src/observe');
+const { diagnose } = require('../src/diagnose');
 
 const fixture = function (name) { return path.join(__dirname, 'fixtures', name); };
 const bin = path.join(__dirname, '..', 'bin', 'breadmap.js');
@@ -290,5 +292,182 @@ test('CLI check on 555-blink exits 0 and reports PASS', function () {
   const out = execFileSync(process.execPath, [bin, 'check', fixture('555-blink'), '--board', '830'], { encoding: 'utf8' });
   assert.ok(out.indexOf('PASS') >= 0, out);
   assert.ok(out.indexOf('8 · 引脚 22') >= 0, out);
+});
+
+// ---- 阶段二：观测与诊断 ----
+
+function obsModel() {
+  const m = build('555-blink');
+  m.boardModel = '830';
+  return m;
+}
+
+function copy(x) { return JSON.parse(JSON.stringify(x)); }
+
+function healthyObs(m) {
+  return {
+    board: '830',
+    parts: [],
+    jumpers: m.plan.wires.map(function (w) { return { from: w.from, to: w.to }; }),
+    probes: [],
+    note: 'simulated observation'
+  };
+}
+
+function diagOf(m, obs) {
+  const norm = normalizeObservation(obs, m).norm;
+  return { norm: norm, diag: diagnose(m, norm) };
+}
+
+test('diagnose: a board wired exactly like the plan is OK', function () {
+  const m = obsModel();
+  const d = diagOf(m, healthyObs(m)).diag;
+  assert.equal(d.ok, true, JSON.stringify(d.errors));
+  assert.equal(d.fixes.length, 0);
+  assert.equal(d.stats.jumpersObserved, true);
+});
+
+test('diagnose: a missing GND jumper is a SPLIT and gets an add-jumper fix', function () {
+  const m = obsModel();
+  const obs = healthyObs(m);
+  obs.jumpers.splice(m.plan.wires.findIndex(function (w) { return w.net === 'GND'; }), 1);
+  const d = diagOf(m, obs).diag;
+  assert.equal(d.ok, false);
+  assert.ok(d.errors.some(function (e) { return e.code === 'SPLIT' && e.net === 'GND'; }), JSON.stringify(d.errors));
+  assert.ok(d.errors.some(function (e) { return e.code === 'UNCONNECTED' && e.net === 'GND'; }), JSON.stringify(d.errors));
+  assert.ok(d.fixes.some(function (fx) { return fx.action === 'add-jumper'; }), JSON.stringify(d.fixes));
+  assert.equal(d.fixes[0].verified, true);
+  assert.ok(d.fixes[0].errorsAfter < d.fixes[0].errorsBefore);
+  assert.equal(d.remaining.length, 0);
+});
+
+test('diagnose: an extra jumper between VCC and GND is a SHORT and gets a remove-jumper fix', function () {
+  const m = obsModel();
+  const obs = healthyObs(m);
+  const vcc = m.plan.wires.find(function (w) { return w.net === 'VCC'; });
+  const gnd = m.plan.wires.find(function (w) { return w.net === 'GND'; });
+  const vccNet = m.netlist.nets.find(function (n) { return n.name === 'VCC'; });
+  const gndNet = m.netlist.nets.find(function (n) { return n.name === 'GND'; });
+  const vccPin = vccNet.pins[0];
+  const gndPin = gndNet.pins[0];
+  const holeOf = function (ref, num) {
+    const part = m.placed.parts.find(function (p) { return p.ref === ref; });
+    return part.pins.find(function (p) { return String(p.num) === String(num); }).hole;
+  };
+  obs.jumpers.push({ from: holeOf(vccPin.ref, vccPin.num), to: holeOf(gndPin.ref, gndPin.num) });
+  const d = diagOf(m, obs).diag;
+  assert.equal(d.ok, false);
+  assert.ok(d.errors.some(function (e) { return e.code === 'SHORT'; }), JSON.stringify(d.errors));
+  assert.ok(d.fixes.some(function (fx) { return fx.action === 'remove-jumper'; }), JSON.stringify(d.fixes));
+  assert.equal(d.remaining.length, 0);
+});
+
+test('diagnose: a reversed LED is REVERSED and gets a swap-pins fix', function () {
+  const m = obsModel();
+  const obs = healthyObs(m);
+  const d1 = m.placed.parts.find(function (p) { return p.ref === 'D1'; });
+  obs.parts = [{ ref: 'D1', pins: { '1': d1.pins.find(function (p) { return p.num === '2'; }).hole, '2': d1.pins.find(function (p) { return p.num === '1'; }).hole } }];
+  const d = diagOf(m, obs).diag;
+  assert.equal(d.ok, false);
+  assert.ok(d.errors.some(function (e) { return e.code === 'REVERSED' && e.ref === 'D1'; }), JSON.stringify(d.errors));
+  const swap = d.fixes.find(function (fx) { return fx.action === 'swap-pins'; });
+  assert.ok(swap, JSON.stringify(d.fixes));
+  assert.ok(swap.description.indexOf('对调') >= 0, swap.description);
+  assert.equal(d.remaining.length, 0);
+});
+
+test('diagnose: an unplugged LED is UNPLACED and gets place-pin fixes back to the planned holes', function () {
+  const m = obsModel();
+  const obs = healthyObs(m);
+  obs.parts = [{ ref: 'D1', pins: { '1': null, '2': null } }];
+  const d = diagOf(m, obs).diag;
+  assert.equal(d.ok, false);
+  const unplaced = d.errors.filter(function (e) { return e.code === 'UNPLACED' && e.ref === 'D1'; });
+  assert.equal(unplaced.length, 2, JSON.stringify(d.errors));
+  const places = d.fixes.filter(function (fx) { return fx.action === 'place-pin'; });
+  assert.equal(places.length, 2, JSON.stringify(d.fixes));
+  assert.equal(d.remaining.length, 0);
+});
+
+test('diagnose: a probe contradiction yields PROBE_CONFLICT and no guessed fixes', function () {
+  const m = obsModel();
+  const obs = healthyObs(m);
+  const w = m.plan.wires.find(function (x) { return x.net === 'VCC'; });
+  obs.probes = [{ from: w.from, to: w.to, connected: false }];
+  const d = diagOf(m, obs).diag;
+  assert.equal(d.ok, false);
+  assert.ok(d.errors.some(function (e) { return e.code === 'PROBE_CONFLICT'; }), JSON.stringify(d.errors));
+  assert.equal(d.fixes.length, 0, JSON.stringify(d.fixes));
+  assert.ok(d.remaining.length > 0);
+});
+
+test('diagnose: a moved resistor is MISPLACED and the missing links are proposed', function () {
+  const m = obsModel();
+  const obs = healthyObs(m);
+  obs.parts = [{ ref: 'R3', pins: { '1': '50e', '2': '50f' } }];
+  const d = diagOf(m, obs).diag;
+  assert.equal(d.ok, false);
+  assert.ok(d.issues.some(function (i) { return i.code === 'MISPLACED' && i.ref === 'R3'; }), JSON.stringify(d.issues));
+  assert.ok(d.fixes.some(function (fx) { return fx.action === 'add-jumper'; }), JSON.stringify(d.fixes));
+  assert.equal(d.remaining.length, 0);
+});
+
+test('observe: bad hole / unknown ref / unknown pin / hole conflict / wrong board are rejected with codes', function () {
+  const m = obsModel();
+  const code = function (obs) {
+    try { normalizeObservation(obs, m); return null; } catch (e) { return e.code; }
+  };
+  const bad = healthyObs(m); bad.jumpers = [{ from: '99z', to: '1a' }];
+  assert.equal(code(bad), 'EBADHOLE');
+  assert.equal(code({ parts: [{ ref: 'Z9', pins: {} }] }), 'EUNKNOWN_REF');
+  assert.equal(code({ parts: [{ ref: 'D1', pins: { '9': '1a' } }] }), 'EUNKNOWN_PIN');
+  assert.equal(code({ parts: [{ ref: 'D1', pins: { '1': '1a', '2': '1a' } }] }), 'HOLE_CONFLICT');
+  assert.equal(code({ board: '400' }), 'EBOARD');
+  assert.equal(code({ parts: [] }), null);
+});
+
+test('observe: pins as an array are mapped in natural pin order and jumpers replace the plan', function () {
+  const m = obsModel();
+  const d1 = m.placed.parts.find(function (p) { return p.ref === 'D1'; });
+  const h1 = d1.pins.find(function (p) { return p.num === '1'; }).hole;
+  const h2 = d1.pins.find(function (p) { return p.num === '2'; }).hole;
+  const norm = normalizeObservation({ parts: [{ ref: 'D1', pins: [h1, h2] }], jumpers: [] }, m).norm;
+  assert.equal(norm.jumpers.length, 0);
+  assert.equal(norm.jumpersProvided, true);
+  const p1 = norm.pins.find(function (p) { return p.key === 'D1.1'; });
+  assert.equal(p1.hole, h1);
+  assert.equal(p1.observed, true);
+});
+
+test('CLI diagnose: healthy observation exits 0, broken exits 1, missing --observe exits 2', function () {
+  const m = obsModel();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'breadmap-diag-'));
+  const okFile = path.join(dir, 'ok.json');
+  fs.writeFileSync(okFile, JSON.stringify(healthyObs(m)), 'utf8');
+  const outOk = execFileSync(process.execPath, [bin, 'diagnose', fixture('555-blink'), '--observe', okFile], { encoding: 'utf8' });
+  assert.ok(outOk.indexOf('诊断: OK') >= 0, outOk);
+
+  const bad = healthyObs(m);
+  bad.jumpers = bad.jumpers.filter(function (w) { return w.from !== m.plan.wires.find(function (x) { return x.net === 'GND'; }).from; });
+  const badFile = path.join(dir, 'bad.json');
+  fs.writeFileSync(badFile, JSON.stringify(bad), 'utf8');
+  let status = null;
+  let stdout = '';
+  try { execFileSync(process.execPath, [bin, 'diagnose', fixture('555-blink'), '--observe', badFile], { encoding: 'utf8' }); }
+  catch (e) { status = e.status; stdout = String(e.stdout || ''); }
+  assert.equal(status, 1);
+  assert.ok(stdout.indexOf('建议修复') >= 0, stdout);
+
+  let noObs = null;
+  try { execFileSync(process.execPath, [bin, 'diagnose', fixture('555-blink')], { encoding: 'utf8', stdio: 'pipe' }); }
+  catch (e) { noObs = e.status; }
+  assert.equal(noObs, 2);
+
+  const brokenJson = path.join(dir, 'broken.json');
+  fs.writeFileSync(brokenJson, '{not json', 'utf8');
+  let badJson = null;
+  try { execFileSync(process.execPath, [bin, 'diagnose', fixture('555-blink'), '--observe', brokenJson], { encoding: 'utf8', stdio: 'pipe' }); }
+  catch (e) { badJson = e.status; }
+  assert.equal(badJson, 2);
 });
 

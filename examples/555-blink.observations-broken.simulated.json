@@ -1,0 +1,64 @@
+{
+  "board": "830",
+  "note": "模拟观测（由计划跳线删掉一根 GND 跳线 1g → 3a，未做实物验证）；运行: breadmap diagnose test/fixtures/555-blink --observe examples/555-blink.observations-broken.simulated.json",
+  "parts": [],
+  "jumpers": [
+    {
+      "from": "6g",
+      "to": "14a"
+    },
+    {
+      "from": "4g",
+      "to": "8g"
+    },
+    {
+      "from": "4h",
+      "to": "10a"
+    },
+    {
+      "from": "1h",
+      "to": "12g"
+    },
+    {
+      "from": "1i",
+      "to": "14g"
+    },
+    {
+      "from": "1j",
+      "to": "18g"
+    },
+    {
+      "from": "16g",
+      "to": "18a"
+    },
+    {
+      "from": "5a",
+      "to": "16a"
+    },
+    {
+      "from": "4a",
+      "to": "5g"
+    },
+    {
+      "from": "4b",
+      "to": "10g"
+    },
+    {
+      "from": "4c",
+      "to": "12a"
+    },
+    {
+      "from": "1a",
+      "to": "6a"
+    },
+    {
+      "from": "1b",
+      "to": "3g"
+    },
+    {
+      "from": "1c",
+      "to": "8a"
+    }
+  ],
+  "probes": []
+}
